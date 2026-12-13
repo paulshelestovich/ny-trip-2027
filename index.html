@@ -136,16 +136,13 @@
     <!-- Tab 2: Stays -->
     <section id="tab-stays" class="hidden space-y-4"></section>
 
-    <!-- Tab 3: Maps -->
-    <section id="tab-maps" class="hidden space-y-3.5"></section>
-
-    <!-- Tab 4: Crew & Prep -->
+    <!-- Tab 3: Crew & Prep -->
     <section id="tab-crew" class="hidden space-y-5"></section>
   </main>
 
-  <!-- Fixed Glassmorphic Bottom App Navigation Bar (4 Ergonomic Tabs) -->
+  <!-- Fixed Glassmorphic Bottom App Navigation Bar (3 Ergonomic Tabs) -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
-    <div class="max-w-2xl mx-auto grid grid-cols-4 gap-1 px-2 pt-1.5">
+    <div class="max-w-2xl mx-auto grid grid-cols-3 gap-1 px-2 pt-1.5">
       <button data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
         <span class="nav-pill px-4 py-1 rounded-full text-lg leading-none mb-0.5 transition">🗺️</span>
         <span class="nav-label text-[11px] font-semibold">Itinerary</span>
@@ -153,10 +150,6 @@
       <button data-tab="stays" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
         <span class="nav-pill px-4 py-1 rounded-full text-lg leading-none mb-0.5 transition">🏡</span>
         <span class="nav-label text-[11px] font-medium">Stays</span>
-      </button>
-      <button data-tab="maps" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
-        <span class="nav-pill px-4 py-1 rounded-full text-lg leading-none mb-0.5 transition">📍</span>
-        <span class="nav-label text-[11px] font-medium">Maps</span>
       </button>
       <button data-tab="crew" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
         <span class="nav-pill px-4 py-1 rounded-full text-lg leading-none mb-0.5 transition">🎒</span>
@@ -265,7 +258,7 @@
         notes: 'Close to where the car is parked after completing the ~60 km Woodstock to Redwood Valley bike loop.',
         links: [
           { label: 'Listing', url: 'https://www.airbnb.co.nz/rooms/17031321' },
-          { label: 'Directions / Map', url: 'https://maps.app.goo.gl/qEJbbopzf5nKjjKp6', isMap: true }
+          { label: 'Directions / Map', url: 'https://maps.app.goo.gl/Ay4xEPetEVCn1eaf7', isMap: true }
         ]
       },
       {
@@ -274,14 +267,14 @@
         nightsLabel: '2 Nights',
         checkInOut: 'Thu 31 Dec → Sat 2 Jan',
         dayRange: [7, 8],
-        name: 'Fresh Renovated Family Home',
-        location: 'Central Nelson',
+        name: 'NY House',
+        location: '7 The Ridgeway, Nelson',
         region: 'Nelson NYE',
         guests: '6 adults (Full crew incl. Tanya & Vita)',
-        notes: 'Central Nelson NYE base — walkable to NYE fireworks and town.',
+        notes: 'Nelson NYE base at 7 The Ridgeway — easy access to NYE fireworks and town.',
         links: [
           { label: 'Listing', url: 'https://www.airbnb.co.nz/rooms/1303481259089661777' },
-          { label: 'Directions / Map', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+New+Zealand', isMap: true }
+          { label: 'Directions / Map', url: 'https://maps.app.goo.gl/iYdFZbV1yvEzrTXp9', isMap: true }
         ]
       },
       {
@@ -293,11 +286,11 @@
         name: 'Bulwer beachfront retreat - Cottage #1',
         location: '2243 Te Towaka-Port Ligar Road, Bulwer, Marlborough Region, 7193 New Zealand',
         region: 'Sounds & Bulwer',
-        guests: '5 adults (Tanya leaves Jan 3)',
+        guests: '5 adults (6 on Sat Jan 2 with Tanya before she leaves Jan 3)',
         notes: 'Check-in: 2/01/2027 3:00 PM • Check-out: 4/01/2027 10:00 AM. Beachfront cottage in Outer Pelorus Sound near French Pass.',
         links: [
           { label: 'Listing', url: 'https://www.bookabach.co.nz/holiday-accommodation/p20257045' },
-          { label: 'Directions / Map', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773', isMap: true }
+          { label: 'Directions / Map', url: 'https://maps.app.goo.gl/Z9QC9QfWVHQTtPAU7', isMap: true }
         ]
       }
     ];
@@ -473,7 +466,7 @@
         ],
         mapStops: [
           { label: 'Wakefield', url: 'https://www.google.com/maps/search/?api=1&query=Wakefield+Tasman+New+Zealand' },
-          { label: 'Ridgeview Retreat', url: 'https://maps.app.goo.gl/qEJbbopzf5nKjjKp6' }
+          { label: 'Ridgeview Retreat', url: 'https://maps.app.goo.gl/Ay4xEPetEVCn1eaf7' }
         ],
         logistics: [
           'Remote inland section — carry extra water and snacks; road shortcut available if needed.'
@@ -500,11 +493,11 @@
           'Celebrate New Year\'s Eve and watch the fireworks in central Nelson (all 6 crew together!).'
         ],
         mapStops: [
-          { label: 'Nelson City Centre', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+New+Zealand' },
+          { label: 'NY House (7 The Ridgeway)', url: 'https://maps.app.goo.gl/iYdFZbV1yvEzrTXp9' },
           { label: 'Tahunanui Beach', url: 'https://www.google.com/maps/search/?api=1&query=Tahunanui+Beach+Nelson+New+Zealand' }
         ],
         logistics: [
-          'Central Nelson house is within easy walking distance of NYE celebrations.'
+          'NY House is located at 7 The Ridgeway, Nelson.'
         ],
         stayId: 'stay-6',
         nightInfo: 'Night 1 of 2'
@@ -547,22 +540,22 @@
         activityTag: '🚗 Scenic Drive + 🌊 Sounds',
         accentClass: 'border-l-cyan-500',
         badgeClass: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950/80 dark:text-cyan-300',
-        crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
+        crew: ['pasha', 'dasha', 'igor', 'vita', 'valik', 'tanya'],
         timeBadges: ['3:00 PM Check-in'],
         bullets: [
-          'Drive from Nelson out toward French Pass / Pelorus Sound for coastal views and relaxation.',
-          'Check in at 3:00 PM to Bulwer beachfront retreat - Cottage #1 (5 adults).'
+          'Drive from Nelson out toward French Pass / Pelorus Sound with all 6 crew (including Tanya) for coastal views and relaxation.',
+          'Check in at 3:00 PM to Bulwer beachfront retreat - Cottage #1.'
         ],
         mapStops: [
           { label: 'French Pass Lookout', url: 'https://www.google.com/maps/search/?api=1&query=French+Pass+Lookout+Marlborough+Sounds+New+Zealand' },
-          { label: 'Bulwer Beachfront Retreat', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' }
+          { label: 'Bulwer Beachfront Retreat', url: 'https://maps.app.goo.gl/Z9QC9QfWVHQTtPAU7' }
         ],
         logistics: [
           'Allow ~2–2.5 hours for winding Sounds roads from Nelson to Bulwer.',
           'Address: 2243 Te Towaka-Port Ligar Road, Bulwer 7193.'
         ],
         stayId: 'stay-7',
-        nightInfo: 'Night 1 of 2 (5 Adults)'
+        nightInfo: 'Night 1 of 2 (5 Adults Booked)'
       },
       {
         day: 10,
@@ -582,7 +575,7 @@
           'Beachfront downtime, swimming, and scenic ridge walks.'
         ],
         mapStops: [
-          { label: 'Bulwer Beachfront Retreat', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
+          { label: 'Bulwer Beachfront Retreat', url: 'https://maps.app.goo.gl/Z9QC9QfWVHQTtPAU7' },
           { label: 'Duncan Bay', url: 'https://www.google.com/maps/search/?api=1&query=Duncan+Bay+Marlborough+Sounds+New+Zealand' }
         ],
         logistics: [
@@ -611,7 +604,7 @@
           'Pasha, Dasha & Valik drive back to Christchurch.'
         ],
         mapStops: [
-          { label: 'Bulwer Beachfront Retreat', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
+          { label: 'Bulwer Beachfront Retreat', url: 'https://maps.app.goo.gl/Z9QC9QfWVHQTtPAU7' },
           { label: 'Picton Ferry Terminal', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+New+Zealand' }
         ],
         logistics: [
@@ -621,37 +614,6 @@
         stayId: null,
         nightInfo: null
       }
-    ];
-
-    const MAP_PINS = [
-      // Stays
-      { id: 'pin-stay-1', category: 'Stays', day: 'Day 1 (Dec 25)', name: 'Copper Beech Vineyard', subtitle: '123 Guernsey Rd, Renwick, Blenheim', copyText: '123 Guernsey Rd, Renwick, Blenheim', url: 'https://maps.app.goo.gl/zqCuqrsFPLeN3rum9' },
-      { id: 'pin-stay-2', category: 'Stays', day: 'Day 2 (Dec 26)', name: 'Nydia Lodge (DOC)', subtitle: 'Nydia Bay, Pelorus Sound', copyText: 'Nydia Lodge, Nydia Bay, Marlborough Sounds', url: 'https://maps.app.goo.gl/u1q3FXnQwK8FBcXf9' },
-      { id: 'pin-stay-3', category: 'Stays', day: 'Days 3–4 (Dec 27–29)', name: 'Kissing Gate (Canopy Camping)', subtitle: '197 Seaton Valley Rd, Māpua', copyText: '197 Seaton Valley Rd, Mapua', url: 'https://maps.app.goo.gl/tHMCtCjxqmVyFFsA6' },
-      { id: 'pin-stay-4', category: 'Stays', day: 'Day 5 (Dec 29)', name: 'Pearse River Hobbit House', subtitle: '62 Pearse Valley Rd, Motueka Valley', copyText: '62 Pearse Valley Rd, Motueka Valley', url: 'https://maps.app.goo.gl/pD1uPnap9wEaYTRQ8' },
-      { id: 'pin-stay-5', category: 'Stays', day: 'Day 6 (Dec 30)', name: 'Ridgeview Retreat', subtitle: '33 Ridgeview Rd, Redwood Valley', copyText: '33 Ridgeview Rd, Redwood Valley', url: 'https://maps.app.goo.gl/qEJbbopzf5nKjjKp6' },
-      { id: 'pin-stay-6', category: 'Stays', day: 'Days 7–8 (Dec 31–Jan 2)', name: 'Fresh Renovated Family Home', subtitle: 'Central Nelson (NYE Base)', copyText: 'Nelson City Centre, New Zealand', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+New+Zealand' },
-      { id: 'pin-stay-7', category: 'Stays', day: 'Days 9–10 (Jan 2–4)', name: 'Bulwer beachfront retreat - Cottage #1', subtitle: '2243 Te Towaka-Port Ligar Rd, Bulwer 7193 (-40.941141, 173.949773)', copyText: '-40.941141, 173.949773', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
-
-      // Trails & Transit
-      { id: 'pin-picton', category: 'Trails & Transit', day: 'Days 1 & 11', name: 'Picton Ferry Terminal', subtitle: 'Wellington ↔ Picton Ferry', copyText: 'Picton Ferry Terminal, Picton', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+New+Zealand' },
-      { id: 'pin-nydia-start', category: 'Trails & Transit', day: 'Day 2 (Dec 26)', name: 'Nydia Track — Trail Start', subtitle: 'Nydia Track starting point', copyText: 'Nydia Track Start, Marlborough Sounds', url: 'https://maps.app.goo.gl/jLc5anr5BBFSNZvr7' },
-      { id: 'pin-nydia-end', category: 'Trails & Transit', day: 'Day 3 (Dec 27)', name: 'Nydia Track — Trail End', subtitle: 'Nydia Track finishing point', copyText: 'Nydia Track End, Marlborough Sounds', url: 'https://maps.app.goo.gl/d5Y5XxpdYNvmrkZQA' },
-      { id: 'pin-gtt-start', category: 'Trails & Transit', day: 'Day 4 (Dec 28)', name: 'Great Taste Trail — Trail Start', subtitle: 'Day 1 bike loop start', copyText: 'Great Taste Trail Start, Tasman', url: 'https://maps.app.goo.gl/8tjr5PPdVhbwRKUS8' },
-      { id: 'pin-nsn-airport', category: 'Trails & Transit', day: 'Days 5 & 7', name: 'Nelson Airport', subtitle: 'Vita flights NSN ↔ WLG', copyText: 'Nelson Airport, Nelson', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand' },
-      { id: 'pin-woodstock', category: 'Trails & Transit', day: 'Days 5–6', name: 'Woodstock / Baton Bridge', subtitle: 'Motueka Valley Great Taste Trail', copyText: 'Woodstock Baton Bridge, Tasman', url: 'https://www.google.com/maps/search/?api=1&query=Woodstock+Baton+Bridge+Tasman+New+Zealand' },
-
-      // Food & Sightseeing
-      { id: 'pin-havelock', category: 'Food & Sightseeing', day: 'Day 3 (Dec 27)', name: 'Havelock', subtitle: 'Coffee & lunch stop between Nydia Track & Māpua', copyText: 'Havelock, Marlborough', url: 'https://maps.app.goo.gl/t8xn8F61uZLiQ3qP6' },
-      { id: 'pin-seifried', category: 'Food & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Seifried Estate', subtitle: 'Appleby Winery on Great Taste Trail', copyText: 'Seifried Estate Winery, Appleby', url: 'https://www.google.com/maps/search/?api=1&query=Seifried+Estate+Winery+Appleby+New+Zealand' },
-      { id: 'pin-eddyline', category: 'Food & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Eddyline Brewery', subtitle: 'Richmond Brewery & Pizzeria', copyText: 'Eddyline Brewery, Richmond', url: 'https://maps.app.goo.gl/vh17Q9qbPPwEL2eaA' },
-      { id: 'pin-rabbit-island', category: 'Food & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Rabbit Island', subtitle: 'Coastal bike trail & Māpua Ferry', copyText: 'Rabbit Island, Tasman', url: 'https://www.google.com/maps/search/?api=1&query=Rabbit+Island+Tasman+New+Zealand' },
-      { id: 'pin-motueka', category: 'Food & Sightseeing', day: 'Day 5 (Dec 29)', name: 'Motueka Town Centre', subtitle: 'Lunch & fresh-hop breweries', copyText: 'Motueka Town Centre', url: 'https://www.google.com/maps/search/?api=1&query=Motueka+New+Zealand' },
-      { id: 'pin-wakefield', category: 'Food & Sightseeing', day: 'Day 6 (Dec 30)', name: 'Wakefield', subtitle: 'Great Taste Trail village stop', copyText: 'Wakefield, Tasman', url: 'https://www.google.com/maps/search/?api=1&query=Wakefield+Tasman+New+Zealand' },
-      { id: 'pin-tahunanui', category: 'Food & Sightseeing', day: 'Days 7–8', name: 'Tahunanui Beach', subtitle: 'Nelson beach & NYE chill', copyText: 'Tahunanui Beach, Nelson', url: 'https://www.google.com/maps/search/?api=1&query=Tahunanui+Beach+Nelson+New+Zealand' },
-      { id: 'pin-centre-nz', category: 'Food & Sightseeing', day: 'Day 8 (Jan 1)', name: 'Centre of NZ Monument', subtitle: 'Nelson lookout walk', copyText: 'Centre of New Zealand Monument, Nelson', url: 'https://www.google.com/maps/search/?api=1&query=Centre+of+New+Zealand+Monument+Nelson' },
-      { id: 'pin-french-pass', category: 'Food & Sightseeing', day: 'Day 9 (Jan 2)', name: 'French Pass Lookout', subtitle: 'Marlborough Sounds viewpoint', copyText: 'French Pass Lookout, Marlborough Sounds', url: 'https://www.google.com/maps/search/?api=1&query=French+Pass+Lookout+Marlborough+Sounds+New+Zealand' },
-      { id: 'pin-duncan-bay', category: 'Food & Sightseeing', day: 'Day 10 (Jan 3)', name: 'Duncan Bay', subtitle: 'Marlborough Sounds bay & trails', copyText: 'Duncan Bay, Marlborough Sounds', url: 'https://www.google.com/maps/search/?api=1&query=Duncan+Bay+Marlborough+Sounds+New+Zealand' }
     ];
 
     const TRANSPORT_SCHEDULE = [
@@ -709,7 +671,7 @@
     // ============================================================================
     // LOCALSTORAGE STATE MANAGEMENT
     // ============================================================================
-    const STORAGE_KEY = 'nz_trip_2027_state_v3';
+    const STORAGE_KEY = 'nz_trip_2027_state_v4';
 
     function loadState() {
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -719,12 +681,10 @@
           const parsed = JSON.parse(raw);
           return {
             darkMode: typeof parsed.darkMode === 'boolean' ? parsed.darkMode : prefersDark,
-            activeTab: ['itinerary', 'stays', 'maps', 'crew'].includes(parsed.activeTab) ? parsed.activeTab : 'itinerary',
+            activeTab: ['itinerary', 'stays', 'crew'].includes(parsed.activeTab) ? parsed.activeTab : 'itinerary',
             activePhase: parsed.activePhase || 'all',
             activeDay: parsed.activeDay || 1,
             selectedCrewFilter: parsed.selectedCrewFilter || null,
-            mapCategory: parsed.mapCategory || 'All',
-            mapSearch: '',
             dayNotes: parsed.dayNotes || {},
             checklist: Array.isArray(parsed.checklist) ? parsed.checklist : DEFAULT_CHECKLIST
           };
@@ -736,8 +696,6 @@
         activePhase: 'all',
         activeDay: 1,
         selectedCrewFilter: null,
-        mapCategory: 'All',
-        mapSearch: '',
         dayNotes: {},
         checklist: DEFAULT_CHECKLIST
       };
@@ -747,8 +705,7 @@
 
     function saveState() {
       try {
-        const toSave = { ...appState, mapSearch: '' };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
     }
 
@@ -1139,100 +1096,7 @@
     }
 
     // ============================================================================
-    // RENDER: TAB 3 — MAPS & PINS DIRECTORY
-    // ============================================================================
-    function renderMapsDirectory() {
-      const container = document.getElementById('tab-maps');
-      const categories = ['All', 'Stays', 'Trails & Transit', 'Food & Sightseeing'];
-
-      const filteredPins = MAP_PINS.filter(p => {
-        const catMatch = appState.mapCategory === 'All' || p.category === appState.mapCategory;
-        const q = (appState.mapSearch || '').toLowerCase().trim();
-        const textMatch = !q || p.name.toLowerCase().includes(q) || p.subtitle.toLowerCase().includes(q) || p.day.toLowerCase().includes(q);
-        return catMatch && textMatch;
-      });
-
-      container.innerHTML = `
-        <div class="bg-gradient-to-br from-pounamu-800 to-pounamu-700 text-white rounded-3xl p-4 sm:p-5 shadow-sm">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="font-extrabold text-base sm:text-lg">Maps & Offline GPS Pins</h2>
-              <p class="text-xs text-pounamu-100 mt-0.5">${MAP_PINS.length} pinned locations • Copy address for offline GPS</p>
-            </div>
-            <span class="text-3xl">📍</span>
-          </div>
-
-          <!-- Search Input -->
-          <div class="mt-3 relative">
-            <input
-              type="search"
-              value="${appState.mapSearch || ''}"
-              oninput="updateMapSearch(this.value)"
-              placeholder="Search winery, trailhead, Bulwer, Blenheim..."
-              class="w-full rounded-2xl bg-white/15 placeholder-pounamu-100/80 text-white text-xs px-3.5 py-2.5 border border-white/15 focus:outline-none focus:bg-white/20"
-            />
-          </div>
-
-          <!-- Category Filter Pills -->
-          <div class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            ${categories.map(cat => `
-              <button onclick="setMapCategory('${cat}')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition ${
-                appState.mapCategory === cat
-                  ? 'bg-white text-pounamu-900 shadow-sm'
-                  : 'bg-white/10 text-pounamu-100 hover:bg-white/20'
-              }">${cat}</button>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="space-y-2.5">
-          ${filteredPins.length ? filteredPins.map(pin => `
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800">
-              <div class="flex items-start justify-between gap-2.5">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-pounamu-700 dark:text-emerald-400">${pin.day}</span>
-                    <span class="text-[10px] text-slate-400">• ${pin.category}</span>
-                  </div>
-                  <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">${pin.name}</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${pin.subtitle}</div>
-                </div>
-              </div>
-
-              <div class="mt-2.5 flex items-center gap-2">
-                <a href="${pin.url}" target="_blank" rel="noopener noreferrer"
-                   class="tap-btn flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-900 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800">
-                  <span>📍</span>
-                  <span>Open Google Maps</span>
-                </a>
-                <button onclick="copyToClipboard('${pin.copyText.replace(/'/g, "\\'")}', '${pin.name.replace(/'/g, "\\'")}')"
-                  class="tap-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">
-                  📋 Copy
-                </button>
-              </div>
-            </div>
-          `).join('') : `
-            <div class="text-center py-8 text-xs text-slate-500 dark:text-slate-400">
-              No matching pins found. Try clearing the search filter.
-            </div>
-          `}
-        </div>
-      `;
-    }
-
-    window.setMapCategory = function(cat) {
-      appState.mapCategory = cat;
-      saveState();
-      renderMapsDirectory();
-    };
-
-    window.updateMapSearch = function(val) {
-      appState.mapSearch = val;
-      renderMapsDirectory();
-    };
-
-    // ============================================================================
-    // RENDER: TAB 4 — CREW & PREP
+    // RENDER: TAB 3 — CREW & PREP
     // ============================================================================
     function renderCrewAndPrep() {
       const container = document.getElementById('tab-crew');
@@ -1457,7 +1321,7 @@
       appState.activeTab = tabName;
       saveState();
 
-      ['itinerary', 'stays', 'maps', 'crew'].forEach(t => {
+      ['itinerary', 'stays', 'crew'].forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         if (sec) {
           if (t === tabName) sec.classList.remove('hidden');
@@ -1535,7 +1399,7 @@
     }
 
     async function initBackgroundOfflineCache() {
-      const CACHE_NAME = 'nz-trip-2027-v4';
+      const CACHE_NAME = 'nz-trip-2027-v5';
 
       // Save full offline data snapshot in localStorage
       try {
@@ -1543,7 +1407,6 @@
           updatedAt: Date.now(),
           days: ITINERARY_DAYS,
           stays: STAYS_DATA,
-          pins: MAP_PINS,
           crew: CREW_MEMBERS
         }));
       } catch (e) {}
@@ -1613,7 +1476,6 @@
       renderDayScrubber();
       renderItinerary();
       renderStays();
-      renderMapsDirectory();
       renderCrewAndPrep();
       switchTab(appState.activeTab || 'itinerary', false);
       setupInlineManifest();
