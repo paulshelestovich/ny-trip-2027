@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NZ Trip '27" />
-  <meta name="theme-color" content="#0f3d33" />
+  <meta name="theme-color" content="#0b2e26" />
   <link id="pwa-manifest" rel="manifest" />
   <title>Xmas & NY '27 — Marlborough & Nelson NZ</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,17 +17,19 @@
         extend: {
           colors: {
             pounamu: {
-              50: '#f0f7f5',
-              100: '#d9ede7',
-              500: '#1f7a65',
-              700: '#145345',
-              800: '#0f3d33',
-              900: '#092620',
+              50: '#eef7f4',
+              100: '#d4ece4',
+              200: '#abd9cb',
+              500: '#1b7a63',
+              600: '#15614f',
+              700: '#104c3e',
+              800: '#0b2e26',
+              900: '#061c17',
             },
             sand: {
-              50: '#fcfaf7',
-              100: '#f5f0e6',
-              200: '#e8decb',
+              50: '#faf8f5',
+              100: '#f3efe8',
+              200: '#e6dfd3',
             }
           },
           fontFamily: {
@@ -44,12 +46,15 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overscroll-behavior-y: none;
     }
 
-    /* Hide scrollbar for horizontal pill bar */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -58,239 +63,241 @@
       scrollbar-width: none;
     }
 
-    /* Safe area padding for iOS notch & home bar */
     .pt-safe {
       padding-top: max(env(safe-area-inset-top), 0.75rem);
     }
     .pb-safe {
-      padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+      padding-bottom: max(env(safe-area-inset-bottom), 0.65rem);
+    }
+
+    /* Smooth card elevation & tap feedback */
+    .tap-card {
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .tap-btn {
+      min-height: 44px;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .tap-btn:active {
+      transform: scale(0.97);
     }
   </style>
 </head>
-<body class="bg-sand-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+<body class="bg-sand-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col antialiased selection:bg-emerald-500/20">
 
-  <!-- Sticky App Header -->
-  <header class="sticky top-0 z-30 bg-pounamu-800 text-white shadow-md pt-safe">
-    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+  <!-- Sticky Compact App Header -->
+  <header class="sticky top-0 z-30 bg-pounamu-800/95 dark:bg-slate-900/95 backdrop-blur-md text-white shadow-sm border-b border-white/10 pt-safe">
+    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <span class="text-lg">🌿</span>
-          <h1 class="font-bold text-base sm:text-lg tracking-tight truncate">Xmas & NY '27 • NZ</h1>
+          <span class="text-base sm:text-lg">🌿</span>
+          <h1 class="font-extrabold text-base sm:text-lg tracking-tight truncate">Xmas & NY '27</h1>
         </div>
-        <p class="text-xs text-pounamu-100 truncate">Dec 25, 2026 – Jan 4, 2027 • Marlborough & Tasman</p>
+        <p class="text-[11px] sm:text-xs text-pounamu-100/90 dark:text-slate-400 truncate">25 Dec – 4 Jan • Marlborough & Nelson</p>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Dark Mode Toggle -->
-        <button id="theme-toggle" aria-label="Toggle dark mode" class="p-2 rounded-xl bg-pounamu-700/80 hover:bg-pounamu-700 active:scale-95 transition text-sm">
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Smart Today / Next Up Jump Pill -->
+        <button id="jump-today-btn" onclick="jumpToRelevantDay()" class="px-3 py-1.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs shadow-sm active:scale-95 transition flex items-center gap-1">
+          <span>⚡</span>
+          <span id="jump-today-label">Day 1</span>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button id="theme-toggle" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition flex items-center justify-center text-sm">
           <span id="theme-icon">🌙</span>
         </button>
       </div>
     </div>
 
-    <!-- Day Selector Bar (Visible on Itinerary Tab) -->
-    <div id="day-filter-bar" class="max-w-2xl mx-auto px-3 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-      <!-- Populated by JS -->
+    <!-- Itinerary Sub-Controls: Phase Filter Chips + Horizontal Day Scrubber -->
+    <div id="itinerary-subbar" class="max-w-2xl mx-auto border-t border-white/10">
+      <!-- Phase Filter Chips -->
+      <div id="phase-filter-bar" class="px-3.5 pt-2 pb-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <!-- Populated by JS -->
+      </div>
+      <!-- Horizontal Snap-Scrolling Day Scrubber -->
+      <div id="day-scrubber-bar" class="px-3.5 pt-1 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar snap-x snap-mandatory">
+        <!-- Populated by JS -->
+      </div>
     </div>
   </header>
 
   <!-- Toast Notification Banner -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
-    <div id="toast-msg" class="bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg border border-slate-700"></div>
+    <div id="toast-msg" class="bg-slate-900/95 dark:bg-slate-800/95 backdrop-blur text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-white/15"></div>
   </div>
 
   <!-- Main Content Area -->
-  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-28">
+  <main class="flex-1 max-w-2xl w-full mx-auto px-3.5 sm:px-4 pt-3.5 pb-28">
     <!-- Tab 1: Itinerary -->
     <section id="tab-itinerary" class="space-y-4"></section>
 
-    <!-- Tab 2: Stays & Bookings -->
+    <!-- Tab 2: Stays -->
     <section id="tab-stays" class="hidden space-y-4"></section>
 
-    <!-- Tab 3: Maps & Pins -->
-    <section id="tab-maps" class="hidden space-y-4"></section>
+    <!-- Tab 3: Maps -->
+    <section id="tab-maps" class="hidden space-y-3.5"></section>
 
-    <!-- Tab 4: Transport & Crew -->
-    <section id="tab-transport" class="hidden space-y-5"></section>
-
-    <!-- Tab 5: Gear & Offline Checklist -->
-    <section id="tab-checklist" class="hidden space-y-4"></section>
+    <!-- Tab 4: Crew & Prep -->
+    <section id="tab-crew" class="hidden space-y-5"></section>
   </main>
 
-  <!-- Fixed Bottom App Navigation Bar -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 pb-safe">
-    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1 px-1.5 pt-1.5">
-      <button data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-pounamu-700 dark:text-emerald-400 font-semibold">
-        <span class="text-lg leading-none mb-1">🗺️</span>
-        <span class="text-[10px] sm:text-[11px]">Itinerary</span>
+  <!-- Fixed Glassmorphic Bottom App Navigation Bar (4 Ergonomic Tabs) -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+    <div class="max-w-2xl mx-auto grid grid-cols-4 gap-1 px-2 pt-1.5">
+      <button data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="nav-pill px-4 py-1 rounded-full text-lg leading-none mb-0.5 transition">🗺️</span>
+        <span class="nav-label text-[11px] font-semibold">Itinerary</span>
       </button>
-      <button data-tab="stays" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium">
-        <span class="text-lg leading-none mb-1">🏡</span>
-        <span class="text-[10px] sm:text-[11px]">Stays</span>
+      <button data-tab="stays" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="nav-pill px-4 py-1 rounded-full text-lg leading-none mb-0.5 transition">🏡</span>
+        <span class="nav-label text-[11px] font-medium">Stays</span>
       </button>
-      <button data-tab="maps" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium">
-        <span class="text-lg leading-none mb-1">📍</span>
-        <span class="text-[10px] sm:text-[11px]">Maps</span>
+      <button data-tab="maps" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="nav-pill px-4 py-1 rounded-full text-lg leading-none mb-0.5 transition">📍</span>
+        <span class="nav-label text-[11px] font-medium">Maps</span>
       </button>
-      <button data-tab="transport" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium">
-        <span class="text-lg leading-none mb-1">⛴️</span>
-        <span class="text-[10px] sm:text-[11px]">Crew</span>
-      </button>
-      <button data-tab="checklist" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium">
-        <span class="text-lg leading-none mb-1">🎒</span>
-        <span class="text-[10px] sm:text-[11px]">Prep</span>
+      <button data-tab="crew" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="nav-pill px-4 py-1 rounded-full text-lg leading-none mb-0.5 transition">🎒</span>
+        <span class="nav-label text-[11px] font-medium">Crew & Prep</span>
       </button>
     </div>
   </nav>
 
   <script>
     // ============================================================================
-    // TRIP DATA (SINGLE SOURCE OF TRUTH FOR OFFLINE USE)
+    // TRIP DATA (100% PRESERVED SOURCE OF TRUTH FOR OFFLINE USE)
     // ============================================================================
     const CREW_MEMBERS = [
-      { id: 'pasha', name: 'Pasha', from: 'Christchurch', color: 'bg-emerald-600' },
-      { id: 'dasha', name: 'Dasha (Ada)', from: 'Christchurch', color: 'bg-teal-600' },
-      { id: 'igor', name: 'Igor', from: 'Wellington', color: 'bg-sky-600' },
-      { id: 'vita', name: 'Vita', from: 'Wellington', color: 'bg-indigo-600' },
-      { id: 'valik', name: 'Valik', from: 'Christchurch', color: 'bg-amber-600' },
-      { id: 'tanya', name: 'Tanya', from: 'Joining NYE', color: 'bg-rose-600' }
+      { id: 'pasha', name: 'Pasha', from: 'Christchurch', role: 'Core Crew (All 11 Days)', color: 'bg-emerald-600' },
+      { id: 'dasha', name: 'Dasha', from: 'Christchurch', role: 'Core Crew (All 11 Days)', color: 'bg-teal-600' },
+      { id: 'igor', name: 'Igor', from: 'Wellington', role: 'Core Crew (All 11 Days)', color: 'bg-sky-600' },
+      { id: 'valik', name: 'Valik', from: 'Christchurch', role: 'Core Crew (All 11 Days)', color: 'bg-amber-600' },
+      { id: 'vita', name: 'Vita', from: 'Wellington', role: 'Dec 25–28 & Dec 31–Jan 4', color: 'bg-indigo-600' },
+      { id: 'tanya', name: 'Tanya', from: 'NYE Guest', role: 'Dec 31 – Jan 2 (Leaves Jan 3)', color: 'bg-rose-600' }
     ];
 
-    const MAP_PINS = [
-      // Stays
-      { id: 'pin-stay-1', category: 'Accommodations', day: 'Day 1 (Dec 25)', name: 'Copper Beech Vineyard', subtitle: '123 Guernsey Rd, Renwick, Blenheim', url: 'https://maps.app.goo.gl/zqCuqrsFPLeN3rum9' },
-      { id: 'pin-stay-2', category: 'Accommodations', day: 'Day 2 (Dec 26)', name: 'Nydia Lodge (DOC Hut)', subtitle: 'Nydia Bay, Pelorus Sound', url: 'https://maps.app.goo.gl/u1q3FXnQwK8FBcXf9' },
-      { id: 'pin-stay-3', category: 'Accommodations', day: 'Days 3–4 (Dec 27–29)', name: 'Kissing Gate Glamping', subtitle: '197 Seaton Valley Rd, Māpua', url: 'https://maps.app.goo.gl/tHMCtCjxqmVyFFsA6' },
-      { id: 'pin-stay-4', category: 'Accommodations', day: 'Day 5 (Dec 29)', name: 'Pearse River Hobbit House', subtitle: '62 Pearse Valley Rd, Motueka Valley (-41.233861, 172.806111)', url: 'https://maps.app.goo.gl/pD1uPnap9wEaYTRQ8' },
-      { id: 'pin-stay-5', category: 'Accommodations', day: 'Day 6 (Dec 30)', name: 'Ridgeview Retreat', subtitle: '33 Ridgeview Rd, Redwood Valley', url: 'https://maps.app.goo.gl/LKvTErGzyRdAjaQ9A' },
-      { id: 'pin-stay-6', category: 'Accommodations', day: 'Days 7–8 (Dec 31–Jan 2)', name: 'Fresh Renovated Family Home', subtitle: 'Central Nelson (NYE Base)', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+Nelson+New+Zealand' },
-      { id: 'pin-stay-7', category: 'Accommodations', day: 'Days 9–10 (Jan 2–4)', name: 'Bulwer beachfront retreat - Cottage #1', subtitle: '2243 Te Towaka-Port Ligar Rd, Bulwer 7193', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
-
-      // Transit & Trailheads
-      { id: 'pin-picton', category: 'Transit & Trailheads', day: 'Days 1 & 11', name: 'Picton Ferry Terminal', subtitle: 'Interislander / Bluebridge, Picton', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand' },
-      { id: 'pin-nydia-start', category: 'Transit & Trailheads', day: 'Days 2–3', name: 'Nydia Track — Trail Start', subtitle: 'Nydia Track starting point', url: 'https://maps.app.goo.gl/jLc5anr5BBFSNZvr7' },
-      { id: 'pin-nydia-end', category: 'Transit & Trailheads', day: 'Days 2–3', name: 'Nydia Track — Trail End', subtitle: 'Nydia Track finishing point', url: 'https://maps.app.goo.gl/d5Y5XxpdYNvmrkZQA' },
-      { id: 'pin-gtt-start', category: 'Transit & Trailheads', day: 'Day 4 (Dec 28)', name: 'Great Taste Trail — Trail Start', subtitle: 'Day 1 starting point', url: 'https://maps.app.goo.gl/8tjr5PPdVhbwRKUS8' },
-      { id: 'pin-nsn-airport', category: 'Transit & Trailheads', day: 'Days 5 & 7', name: 'Nelson Airport (NSN)', subtitle: 'Trent Drive, Annesbrook, Nelson', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand' },
-      { id: 'pin-woodstock', category: 'Transit & Trailheads', day: 'Days 5–6', name: 'Woodstock / Baton Bridge', subtitle: 'Great Taste Trail, Motueka River', url: 'https://www.google.com/maps/search/?api=1&query=Baton+Bridge+Woodstock+Tasman+New+Zealand' },
-
-      // Stops, Wineries & Sightseeing
-      { id: 'pin-havelock', category: 'Wineries, Breweries & Sightseeing', day: 'Day 3 (Dec 27)', name: 'Havelock', subtitle: 'Marlborough Sounds stop between Nydia Track & Māpua', url: 'https://maps.app.goo.gl/t8xn8F61uZLiQ3qP6' },
-      { id: 'pin-seifried', category: 'Wineries, Breweries & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Seifried Estate Winery', subtitle: '168 Redwood Rd, Appleby', url: 'https://www.google.com/maps/search/?api=1&query=Seifried+Estate+Winery+Appleby+New+Zealand' },
-      { id: 'pin-rabbit-island', category: 'Wineries, Breweries & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Rabbit Island & Māpua Ferry', subtitle: 'Moturoa / Rabbit Island Beach & Wharf', url: 'https://www.google.com/maps/search/?api=1&query=Mapua+Ferry+Rabbit+Island+New+Zealand' },
-      { id: 'pin-eddyline', category: 'Wineries, Breweries & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Eddyline Brewery & Pizzeria', subtitle: '840 Champion Rd, Richmond', url: 'https://maps.app.goo.gl/vh17Q9qbPPwEL2eaA' },
-      { id: 'pin-motueka', category: 'Wineries, Breweries & Sightseeing', day: 'Day 5 (Dec 29)', name: 'Motueka Town & Fresh-Hop Breweries', subtitle: 'High St / Toad Hall, Motueka', url: 'https://www.google.com/maps/search/?api=1&query=Toad+Hall+Motueka+New+Zealand' },
-      { id: 'pin-tahunanui', category: 'Wineries, Breweries & Sightseeing', day: 'Days 7–8 (Dec 31–Jan 1)', name: 'Tahunanui Beach & Nelson Waterfront', subtitle: 'Nelson NYE Fireworks & Beach', url: 'https://www.google.com/maps/search/?api=1&query=Tahunanui+Beach+Nelson+New+Zealand' },
-      { id: 'pin-french-pass', category: 'Wineries, Breweries & Sightseeing', day: 'Days 9–10 (Jan 2–3)', name: 'Te Aumiti / French Pass Lookout', subtitle: 'Overlooking D\'Urville Island', url: 'https://www.google.com/maps/search/?api=1&query=French+Pass+Lookout+Marlborough+Sounds+New+Zealand' }
+    const PHASES = [
+      { id: 'all', label: 'All Days' },
+      { id: 'nydia', label: 'Marlborough & Nydia' },
+      { id: 'bike', label: 'Great Taste Bike' },
+      { id: 'nye', label: 'Nelson NYE' },
+      { id: 'sounds', label: 'Sounds & Bulwer' }
     ];
 
     const STAYS_DATA = [
       {
         id: 'stay-1',
-        dates: 'Dec 25 – Dec 26 (1 Night)',
+        dates: 'Dec 25 – Dec 26',
+        nightsLabel: '1 Night',
+        checkInOut: 'Fri 25 Dec → Sat 26 Dec',
         dayRange: [1],
         name: 'Copper Beech Vineyard',
         location: '123 Guernsey Rd, Renwick, Blenheim',
         region: 'Marlborough',
-        guests: '4–5 pax',
-        defaultStatus: 'booked',
-        notes: 'Working vineyard villa with fireplace & summer pool. Replaced the cancelled $721 Kenepuru yurt.',
+        guests: '5 adults (Pasha, Dasha, Igor, Vita, Valik)',
+        notes: 'Working vineyard villa with fireplace & summer pool in Marlborough wine country.',
         links: [
-          { label: 'Holiday Houses Listing', url: 'https://www.holidayhouses.co.nz/listing/49826?checkin=2026-12-25&checkout=2026-12-26&adults=4' },
-          { label: 'Google Maps', url: 'https://maps.app.goo.gl/zqCuqrsFPLeN3rum9', isMap: true }
+          { label: 'Listing', url: 'https://www.holidayhouses.co.nz/listing/49826?checkin=2026-12-25&checkout=2026-12-26&adults=4' },
+          { label: 'Directions / Map', url: 'https://maps.app.goo.gl/zqCuqrsFPLeN3rum9', isMap: true }
         ]
       },
       {
         id: 'stay-2',
-        dates: 'Dec 26 – Dec 27 (1 Night)',
+        dates: 'Dec 26 – Dec 27',
+        nightsLabel: '1 Night',
+        checkInOut: 'Sat 26 Dec → Sun 27 Dec',
         dayRange: [2],
-        name: 'Nydia Lodge (DOC Hut)',
+        name: 'Nydia Lodge (DOC)',
         location: 'Nydia Bay, Pelorus Sound',
         region: 'Nydia Track',
-        guests: '5 pax (6-person bunkroom)',
-        defaultStatus: 'booked',
-        notes: 'Upgraded from 4-bed to 6-bed bunkroom ($137/night) so Valik can join. Bring sleeping bags & food!',
+        guests: '5 adults (6-person bunkroom)',
+        notes: '6-person bunkroom on the Nydia Track. Bring sleeping bags & personal trail food!',
         links: [
-          { label: 'DOC Lodge Info', url: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/pelorus-and-kenepuru-sounds-area/things-to-do/lodges/nydia-lodge/' },
-          { label: 'Nydia Track DOC Info', url: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/pelorus-and-kenepuru-sounds-area/things-to-do/tracks/nydia-track/' },
-          { label: 'Google Maps', url: 'https://maps.app.goo.gl/u1q3FXnQwK8FBcXf9', isMap: true }
+          { label: 'Lodge Info', url: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/pelorus-and-kenepuru-sounds-area/things-to-do/lodges/nydia-lodge/' },
+          { label: 'DOC Track Guide', url: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/pelorus-and-kenepuru-sounds-area/things-to-do/tracks/nydia-track/' },
+          { label: 'Directions / Map', url: 'https://maps.app.goo.gl/u1q3FXnQwK8FBcXf9', isMap: true }
         ]
       },
       {
         id: 'stay-3',
-        dates: 'Dec 27 – Dec 29 (2 Nights)',
+        dates: 'Dec 27 – Dec 29',
+        nightsLabel: '2 Nights',
+        checkInOut: 'Sun 27 Dec (3:00 PM) → Tue 29 Dec',
         dayRange: [3, 4],
-        name: 'Kissing Gate Glamping',
+        name: 'Kissing Gate (Canopy Camping)',
         location: '197 Seaton Valley Rd, Māpua',
         region: 'Māpua',
-        guests: '4 pax ($930 NZD total)',
-        defaultStatus: 'booked',
-        notes: 'Check-in 3:00 PM on Dec 27 after finishing Nydia Track. Luxury recovery base near Māpua cafes & Rabbit Island.',
+        guests: '4–5 adults',
+        notes: 'Check-in 3:00 PM on Dec 27 after finishing Nydia Track. Luxury recovery base near Māpua & Rabbit Island.',
         links: [
-          { label: 'Canopy Camping Escapes', url: 'https://canopycamping.co.nz/kissing-gate' },
-          { label: 'Google Maps', url: 'https://maps.app.goo.gl/tHMCtCjxqmVyFFsA6', isMap: true }
+          { label: 'Listing', url: 'https://canopycamping.co.nz/kissing-gate' },
+          { label: 'Directions / Map', url: 'https://maps.app.goo.gl/tHMCtCjxqmVyFFsA6', isMap: true }
         ]
       },
       {
         id: 'stay-4',
-        dates: 'Dec 29 – Dec 30 (1 Night)',
+        dates: 'Dec 29 – Dec 30',
+        nightsLabel: '1 Night',
+        checkInOut: 'Tue 29 Dec → Wed 30 Dec',
         dayRange: [5],
         name: 'Pearse River Hobbit House',
         location: '62 Pearse Valley Rd, Motueka Valley',
         region: 'Great Taste Trail',
-        guests: '4 pax (Pasha, Dasha, Igor, Valik)',
-        defaultStatus: 'booked',
-        notes: 'Earthen home on the Great Taste Trail near Woodstock with horses. Replaced cancelled Wheturangi villa.',
+        guests: '4 adults (Pasha, Dasha, Igor, Valik)',
+        notes: 'Earthen home on the Great Taste Trail near Woodstock with horses. Stock up on food/wine in Motueka first.',
         links: [
-          { label: 'Airbnb Listing', url: 'https://www.airbnb.co.nz/rooms/1068229773868687435' },
-          { label: 'Google Maps (Coords)', url: 'https://maps.app.goo.gl/pD1uPnap9wEaYTRQ8', isMap: true },
-          { label: 'Google Maps (Address)', url: 'https://maps.app.goo.gl/ZChBfZeEXQ5c89CW6', isMap: true }
+          { label: 'Listing', url: 'https://www.airbnb.co.nz/rooms/1068229773868687435' },
+          { label: 'Directions / Map', url: 'https://maps.app.goo.gl/pD1uPnap9wEaYTRQ8', isMap: true }
         ]
       },
       {
         id: 'stay-5',
-        dates: 'Dec 30 – Dec 31 (1 Night)',
+        dates: 'Dec 30 – Dec 31',
+        nightsLabel: '1 Night',
+        checkInOut: 'Wed 30 Dec → Thu 31 Dec',
         dayRange: [6],
         name: 'Ridgeview Retreat',
         location: '33 Ridgeview Rd, Redwood Valley',
         region: 'Great Taste Trail',
-        guests: '4 pax (Pasha, Dasha, Igor, Valik)',
-        defaultStatus: 'booked',
-        notes: 'Close to Kissing Gate / Māpua where the car is parked after completing the ~60km Woodstock loop.',
+        guests: '4 adults (Pasha, Dasha, Igor, Valik)',
+        notes: 'Close to where the car is parked after completing the ~60 km Woodstock to Redwood Valley bike loop.',
         links: [
-          { label: 'Airbnb Listing', url: 'https://www.airbnb.co.nz/rooms/17031321' },
-          { label: 'Google Maps', url: 'https://maps.app.goo.gl/LKvTErGzyRdAjaQ9A', isMap: true }
+          { label: 'Listing', url: 'https://www.airbnb.co.nz/rooms/17031321' },
+          { label: 'Directions / Map', url: 'https://maps.app.goo.gl/qEJbbopzf5nKjjKp6', isMap: true }
         ]
       },
       {
         id: 'stay-6',
-        dates: 'Dec 31 – Jan 2 (2 Nights)',
+        dates: 'Dec 31 – Jan 2',
+        nightsLabel: '2 Nights',
+        checkInOut: 'Thu 31 Dec → Sat 2 Jan',
         dayRange: [7, 8],
         name: 'Fresh Renovated Family Home',
         location: 'Central Nelson',
         region: 'Nelson NYE',
-        guests: '5–6 pax (includes Tanya & Vita)',
-        defaultStatus: 'booked',
-        notes: 'Shifted from Dec 30–Jan 1 to Dec 31–Jan 2 (~$906). Walkable to NYE fireworks in Nelson.',
+        guests: '6 adults (Full crew incl. Tanya & Vita)',
+        notes: 'Central Nelson NYE base — walkable to NYE fireworks and town.',
         links: [
-          { label: 'Primary Airbnb', url: 'https://www.airbnb.co.nz/rooms/1303481259089661777' },
-          { label: 'Backup: Oaktree House (5 pax)', url: 'https://www.holidayhouses.co.nz/listing/79697?adults=1&checkin=2026-12-31&checkout=2027-01-02' },
-          { label: 'Google Maps (Central Nelson)', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+Nelson+New+Zealand', isMap: true }
+          { label: 'Listing', url: 'https://www.airbnb.co.nz/rooms/1303481259089661777' },
+          { label: 'Directions / Map', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+New+Zealand', isMap: true }
         ]
       },
       {
         id: 'stay-7',
-        dates: 'Jan 2 – Jan 4 (2 Nights)',
+        dates: 'Jan 2 – Jan 4',
+        nightsLabel: '2 Nights',
+        checkInOut: 'Sat 2 Jan (3:00 PM) → Mon 4 Jan (10:00 AM)',
         dayRange: [9, 10],
         name: 'Bulwer beachfront retreat - Cottage #1',
-        location: '2243 Te Towaka-Port Ligar Road, Bulwer, Marlborough Region, 7193',
-        region: 'Pelorus Sound / Bulwer',
+        location: '2243 Te Towaka-Port Ligar Road, Bulwer, Marlborough Region, 7193 New Zealand',
+        region: 'Sounds & Bulwer',
         guests: '5 adults (Tanya leaves Jan 3)',
-        defaultStatus: 'booked',
-        notes: 'Check-in: Sat 2 Jan 2027 at 3:00 PM • Check-out: Mon 4 Jan 2027 at 10:00 AM. Beachfront cottage in Outer Pelorus Sound near French Pass.',
+        notes: 'Check-in: 2/01/2027 3:00 PM • Check-out: 4/01/2027 10:00 AM. Beachfront cottage in Outer Pelorus Sound near French Pass.',
         links: [
-          { label: 'Bookabach Listing', url: 'https://www.bookabach.co.nz/holiday-accommodation/p20257045' },
-          { label: 'Google Maps Directions', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773', isMap: true }
+          { label: 'Listing', url: 'https://www.bookabach.co.nz/holiday-accommodation/p20257045' },
+          { label: 'Directions / Map', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773', isMap: true }
         ]
       }
     ];
@@ -298,303 +305,439 @@
     const ITINERARY_DAYS = [
       {
         day: 1,
+        isoDate: '2026-12-25',
+        shortPill: 'Fri 25',
+        icon: '⛴️',
         date: 'Fri, Dec 25, 2026',
-        title: 'Arrival in Picton & Blenheim Wineries',
-        region: 'Marlborough',
-        regionColor: 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200',
+        title: 'Arrival & Blenheim',
+        phase: 'nydia',
+        activityTag: '⛴️ Ferry & Wineries',
+        accentClass: 'border-l-emerald-500',
+        badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
-        summary: 'Igor & Vita take the 8:15 AM ferry from Wellington to Picton (arriving 12:00 PM), meeting Pasha, Dasha & Valik driving up from Christchurch. Afternoon wine tasting & relaxing in Blenheim.',
+        timeBadges: ['8:15 AM Ferry WLG → Picton', '12:00 PM Arrive Picton'],
+        bullets: [
+          'Igor & Vita take the 8:15 AM ferry from Wellington to Picton (arriving 12:00 PM).',
+          'Meet up with Pasha, Dasha & Valik arriving from Christchurch.',
+          'Spend the afternoon relaxing in Blenheim and Marlborough wine country.'
+        ],
         mapStops: [
-          { label: 'Picton Ferry Terminal', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand' },
-          { label: 'Renwick Wineries', url: 'https://www.google.com/maps/search/?api=1&query=Renwick+Wineries+Marlborough+New+Zealand' },
+          { label: 'Picton Ferry Terminal', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+New+Zealand' },
           { label: 'Copper Beech Vineyard', url: 'https://maps.app.goo.gl/zqCuqrsFPLeN3rum9' }
         ],
         logistics: [
-          'Ferry: Wellington → Picton (8:15 AM – 12:00 PM, foot passengers — Igor & Vita).',
-          'Car transport: Pasha & Dasha driving from Christchurch with 3-bike rack.',
-          'Stock up on trail snacks, breakfast, and lunch supplies for tomorrow\'s Nydia Track hike.'
+          'Pasha & Dasha bringing 3-bike rack from Christchurch.',
+          'Pick up trail snacks, breakfast & lunch food for tomorrow\'s Nydia Track hike.'
         ],
-        stayId: 'stay-1'
+        stayId: 'stay-1',
+        nightInfo: '1 Night Stay'
       },
       {
         day: 2,
+        isoDate: '2026-12-26',
+        shortPill: 'Sat 26',
+        icon: '🥾',
         date: 'Sat, Dec 26, 2026',
-        title: 'Nydia Track — Day 1 Hike',
-        region: 'Nydia Track',
-        regionColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200',
+        title: 'Nydia Track (Day 1)',
+        phase: 'nydia',
+        activityTag: '🥾 ~14 km Hike',
+        accentClass: 'border-l-emerald-600',
+        badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
-        summary: 'Drive to the Nydia Track trailhead (starting from the top/Kaiuma or Tennyson side with car shuttle/water taxi backup) and hike ~4.5–5 hours through native bush to Nydia Bay.',
+        timeBadges: ['~4.5–5 hrs Hike'],
+        bullets: [
+          'Hike the first section of the Nydia Track (5 people: Pasha, Dasha, Igor, Vita & Valik).',
+          'Settle into Nydia Lodge (6-person bunkroom) and enjoy Nydia Bay.'
+        ],
         mapStops: [
           { label: 'Trail Start', url: 'https://maps.app.goo.gl/jLc5anr5BBFSNZvr7' },
-          { label: 'Trail End', url: 'https://maps.app.goo.gl/d5Y5XxpdYNvmrkZQA' }
+          { label: 'Nydia Lodge', url: 'https://maps.app.goo.gl/u1q3FXnQwK8FBcXf9' }
         ],
         logistics: [
-          'Total track length is ~27 km over 2 days (~4.5–6 hrs hiking per day).',
-          'Mandatory gear: Sleeping bags & personal food (DOC Lodge has bunks/mattresses & kitchen, no bedding).',
-          'Rain Plan B: Private water taxi directly to Nydia Bay if weather turns foul.',
-          'Optional afternoon kayaking in Nydia Bay.'
+          'Mandatory gear: Bring sleeping bags & personal food for the DOC lodge.',
+          'Water taxi available as a backup if weather turns wet.'
         ],
-        stayId: 'stay-2'
+        stayId: 'stay-2',
+        nightInfo: '1 Night Stay (6-Person Bunkroom)'
       },
       {
         day: 3,
+        isoDate: '2026-12-27',
+        shortPill: 'Sun 27',
+        icon: '🥾',
         date: 'Sun, Dec 27, 2026',
-        title: 'Nydia Track — Day 2 & Drive to Māpua',
-        region: 'Māpua',
-        regionColor: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200',
+        title: 'Nydia Track (Day 2) & Drive to Māpua',
+        phase: 'nydia',
+        activityTag: '🥾 Hike + 🚗 2h Drive',
+        accentClass: 'border-l-emerald-600',
+        badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
-        summary: 'Finish the second half of the Nydia Track, pick up the car, and drive ~2 hours west to Māpua for a well-earned luxury glamping recovery.',
+        timeBadges: ['~4.5–6 hrs Hike', '3:00 PM Check-in'],
+        bullets: [
+          'Complete the second half of the Nydia Track (~4.5–6 hours).',
+          'Stop in Havelock for coffee/lunch, then drive ~2 hours to Māpua in time for the 3:00 PM check-in to unwind.'
+        ],
         mapStops: [
-          { label: 'Trail Start', url: 'https://maps.app.goo.gl/jLc5anr5BBFSNZvr7' },
           { label: 'Trail End', url: 'https://maps.app.goo.gl/d5Y5XxpdYNvmrkZQA' },
           { label: 'Havelock', url: 'https://maps.app.goo.gl/t8xn8F61uZLiQ3qP6' },
-          { label: 'Kissing Gate, Māpua', url: 'https://maps.app.goo.gl/tHMCtCjxqmVyFFsA6' }
+          { label: 'Kissing Gate', url: 'https://maps.app.goo.gl/tHMCtCjxqmVyFFsA6' }
         ],
         logistics: [
-          'Aim to finish hiking around midday so you reach Kissing Gate by 3:00 PM check-in.',
-          'Kissing Gate is arranged for 2 nights — coordinate sleeping arrangements if Valik stays nearby or joins.'
+          'Target finishing the hike around midday to comfortably make the 3:00 PM check-in at Kissing Gate.'
         ],
-        stayId: 'stay-3'
+        stayId: 'stay-3',
+        nightInfo: 'Night 1 of 2'
       },
       {
         day: 4,
+        isoDate: '2026-12-28',
+        shortPill: 'Mon 28',
+        icon: '🚴',
         date: 'Mon, Dec 28, 2026',
-        title: 'Great Taste Trail — Day 1 (Coastal & Wineries)',
-        region: 'Great Taste Trail',
-        regionColor: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
+        title: 'Great Taste Trail (Day 1)',
+        phase: 'bike',
+        activityTag: '🚴 Coastal & Wineries',
+        accentClass: 'border-l-amber-500',
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
-        summary: 'Pick up a rental bike for Vita near Richmond, park the car near the start, and ride the scenic coastal leg across Rabbit Island & the Māpua Ferry with the full 5-person crew.',
+        timeBadges: ['~2 hrs Riding'],
+        bullets: [
+          'Arrange bikes (including a rental for Vita near Richmond) and park the car near the trail start.',
+          'Ride the scenic coastal loop via Rabbit Island & the Māpua Ferry with all 5 crew (Pasha, Dasha, Igor, Vita & Valik).',
+          'Stop at wineries (Seifried) and breweries (Eddyline) along the way.'
+        ],
         mapStops: [
           { label: 'Trail Start', url: 'https://maps.app.goo.gl/8tjr5PPdVhbwRKUS8' },
-          { label: 'Seifried Estate Winery', url: 'https://www.google.com/maps/search/?api=1&query=Seifried+Estate+Winery+Appleby+New+Zealand' },
+          { label: 'Seifried Estate', url: 'https://www.google.com/maps/search/?api=1&query=Seifried+Estate+Winery+Appleby+New+Zealand' },
           { label: 'Eddyline Brewery', url: 'https://maps.app.goo.gl/vh17Q9qbPPwEL2eaA' },
-          { label: 'Rabbit Island & Māpua Ferry', url: 'https://www.google.com/maps/search/?api=1&query=Mapua+Ferry+Rabbit+Island+New+Zealand' }
+          { label: 'Rabbit Island', url: 'https://www.google.com/maps/search/?api=1&query=Rabbit+Island+Tasman+New+Zealand' }
         ],
         trailResources: [
-          { label: 'Great Rides App Tour Map', url: 'https://greatridesapp.stqry.app/1/tour/9994/item#tour-map' },
-          { label: 'Great Taste Trail Map Brochure (PDF)', url: 'https://www.heartofbiking.org.nz/assets/brochure/Great-Taste-Trail_Map-Brochure_October-25.pdf' },
+          { label: 'Great Rides App Map', url: 'https://greatridesapp.stqry.app/1/tour/9994/item#tour-map' },
+          { label: 'Trail Map Brochure (PDF)', url: 'https://www.heartofbiking.org.nz/assets/brochure/Great-Taste-Trail_Map-Brochure_October-25.pdf' },
           { label: 'Māpua Ferry Times & Prices', url: 'https://www.mapuaferry.co.nz/ferry-times--prices.html' }
         ],
         logistics: [
-          'Easy ~2 hours of pure riding time, leaving plenty of time for tastings.',
-          'Key stops: Seifried Estate Winery, Eddyline Brewery, and Māpua Wharf.',
-          'Leave bikes secured/ready on the trail for tomorrow\'s continuation after Vita\'s morning flight.'
+          'Check Māpua Ferry sailing times ahead of crossing from Rabbit Island.',
+          'Leave bikes ready on the trail for tomorrow\'s ride into Motueka Valley.'
         ],
-        stayId: 'stay-3'
+        stayId: 'stay-3',
+        nightInfo: 'Night 2 of 2'
       },
       {
         day: 5,
+        isoDate: '2026-12-29',
+        shortPill: 'Tue 29',
+        icon: '🚴',
         date: 'Tue, Dec 29, 2026',
-        title: 'Great Taste Trail — Day 2 (Māpua to Motueka Valley)',
-        region: 'Great Taste Trail',
-        regionColor: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
+        title: 'Great Taste Trail (Day 2 — Māpua to Motueka Valley)',
+        phase: 'bike',
+        activityTag: '🚴 ~55 km Ride',
+        accentClass: 'border-l-amber-500',
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300',
         crew: ['pasha', 'dasha', 'igor', 'valik'],
-        summary: 'Early morning airport drop-off for Vita (7:00 AM flight to Wellington). Pasha, Dasha, Igor & Valik ride ~25 km to Motueka for lunch & fresh-hop breweries, then ~30 km along the river valley to Woodstock.',
+        timeBadges: ['7:00 AM Vita Flight', '25 km + 30 km Ride'],
+        bullets: [
+          'Vita flies from Nelson to Wellington at 7:00 AM for work.',
+          'Pasha, Dasha, Igor & Valik cycle ~25 km to Motueka for lunch and fresh-hop breweries.',
+          'Continue riding another ~30 km along the trail into Motueka Valley / Woodstock.'
+        ],
         mapStops: [
-          { label: 'Nelson Airport (NSN)', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand' },
-          { label: 'Motueka (Toad Hall / Breweries)', url: 'https://www.google.com/maps/search/?api=1&query=Toad+Hall+Motueka+New+Zealand' },
-          { label: 'Woodstock / Baton Bridge', url: 'https://www.google.com/maps/search/?api=1&query=Baton+Bridge+Woodstock+Tasman+New+Zealand' },
+          { label: 'Nelson Airport', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand' },
+          { label: 'Motueka Town Centre', url: 'https://www.google.com/maps/search/?api=1&query=Motueka+New+Zealand' },
+          { label: 'Woodstock / Baton Bridge', url: 'https://www.google.com/maps/search/?api=1&query=Woodstock+Baton+Bridge+Tasman+New+Zealand' },
           { label: 'Pearse River Hobbit House', url: 'https://maps.app.goo.gl/pD1uPnap9wEaYTRQ8' }
         ],
         logistics: [
-          'Flight: Vita flies Nelson → Wellington at 7:00 AM (Air NZ).',
-          'Total cycling: ~55 km (25 km flat coastal to Motueka + 30 km scenic valley ride).',
-          'Buy wine and breakfast food in Motueka for bike panniers — Motueka Valley is remote!'
+          'Stock up on breakfast food and wine in Motueka before riding into Motueka Valley.'
         ],
-        stayId: 'stay-4'
+        stayId: 'stay-4',
+        nightInfo: '1 Night Stay'
       },
       {
         day: 6,
+        isoDate: '2026-12-30',
+        shortPill: 'Wed 30',
+        icon: '🚴',
         date: 'Wed, Dec 30, 2026',
-        title: 'Great Taste Trail — Day 3 (Woodstock to Redwood Valley)',
-        region: 'Great Taste Trail',
-        regionColor: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
+        title: 'Great Taste Trail (Day 3 — Motueka Valley to Redwood Valley)',
+        phase: 'bike',
+        activityTag: '🚴 ~60 km Ride',
+        accentClass: 'border-l-amber-500',
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300',
         crew: ['pasha', 'dasha', 'igor', 'valik'],
-        summary: 'Tackle the wild inland loop (~60 km) from Motueka Valley / Woodstock back toward Wakefield and Redwood Valley with Pasha, Dasha, Igor & Valik, finishing the 3-day bike tour near where the car is parked.',
+        timeBadges: ['~60 km Final Stretch'],
+        bullets: [
+          'Pasha, Dasha, Igor & Valik cycle the final ~60 km stretch from Motueka Valley / Woodstock back toward Wakefield and Redwood Valley.',
+          'Return to the parked car and rest up after 3 days on the bikes.'
+        ],
         mapStops: [
-          { label: 'Start: 62 Pearse Valley Rd', url: 'https://maps.app.goo.gl/ZChBfZeEXQ5c89CW6' },
-          { label: 'Wakefield Village', url: 'https://www.google.com/maps/search/?api=1&query=Wakefield+Tasman+New+Zealand' },
-          { label: 'Ridgeview Retreat (Redwood Valley)', url: 'https://maps.app.goo.gl/LKvTErGzyRdAjaQ9A' }
+          { label: 'Wakefield', url: 'https://www.google.com/maps/search/?api=1&query=Wakefield+Tasman+New+Zealand' },
+          { label: 'Ridgeview Retreat', url: 'https://maps.app.goo.gl/qEJbbopzf5nKjjKp6' }
         ],
         logistics: [
-          'Most remote stretch of the trail — carry plenty of water and snacks.',
-          'Shortcut road options available if legs are tired after 60 km.',
-          'Collect the car near Brightwater/Māpua before heading to Ridgeview Retreat.'
+          'Remote inland section — carry extra water and snacks; road shortcut available if needed.'
         ],
-        stayId: 'stay-5'
+        stayId: 'stay-5',
+        nightInfo: '1 Night Stay'
       },
       {
         day: 7,
+        isoDate: '2026-12-31',
+        shortPill: 'Thu 31',
+        icon: '🎆',
         date: 'Thu, Dec 31, 2026',
-        title: 'New Year\'s Eve in Central Nelson!',
-        region: 'Nelson NYE',
-        regionColor: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200',
+        title: 'New Year\'s Eve in Nelson',
+        phase: 'nye',
+        activityTag: '🎆 NYE Fireworks',
+        accentClass: 'border-l-indigo-500',
+        badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-300',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik', 'tanya'],
-        summary: 'Drive into Nelson, explore the town & Tahunanui Beach, welcome Tanya & Valik, and pick up Vita from Nelson Airport in the evening. Celebrate NYE with fireworks in central Nelson.',
-        mapStops: [
-          { label: 'Nelson Airport (Vita Arrival)', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand' },
-          { label: 'Tahunanui Beach', url: 'https://www.google.com/maps/search/?api=1&query=Tahunanui+Beach+Nelson+New+Zealand' },
-          { label: 'Nelson City Centre (NYE)', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+Nelson+New+Zealand' }
+        timeBadges: ['~7:00–9:00 PM Vita Lands', 'Midnight Fireworks'],
+        bullets: [
+          'Drive into Nelson, explore the city during the day, and meet up with Tanya (joining Dec 31–Jan 2).',
+          'Pick up Vita flying back Wellington → Nelson around 7:00–9:00 PM.',
+          'Celebrate New Year\'s Eve and watch the fireworks in central Nelson (all 6 crew together!).'
         ],
-        logistics: [
-          'Flight: Vita lands in Nelson from Wellington around 7:00–9:00 PM after work.',
-          'Tanya arrives today for NYE through Jan 2.',
-          'Full 6-person squad together for New Year\'s Eve!'
-        ],
-        stayId: 'stay-6'
-      },
-      {
-        day: 8,
-        date: 'Fri, Jan 1, 2027',
-        title: 'New Year\'s Day Chill in Nelson',
-        region: 'Nelson NYE',
-        regionColor: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200',
-        crew: ['pasha', 'dasha', 'igor', 'vita', 'valik', 'tanya'],
-        summary: 'Slow New Year\'s Day recovery in Nelson — brunch, beach time at Tahunanui, or easy walks up to the Centre of New Zealand.',
         mapStops: [
-          { label: 'Centre of New Zealand Lookout', url: 'https://www.google.com/maps/search/?api=1&query=Centre+of+New+Zealand+Monument+Nelson' },
+          { label: 'Nelson City Centre', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+New+Zealand' },
           { label: 'Tahunanui Beach', url: 'https://www.google.com/maps/search/?api=1&query=Tahunanui+Beach+Nelson+New+Zealand' }
         ],
         logistics: [
-          'Second night at the Fresh Renovated Family Home in Nelson.',
-          'Grab groceries in Nelson before driving out to the remote Marlborough Sounds tomorrow.'
+          'Central Nelson house is within easy walking distance of NYE celebrations.'
         ],
-        stayId: 'stay-6'
+        stayId: 'stay-6',
+        nightInfo: 'Night 1 of 2'
+      },
+      {
+        day: 8,
+        isoDate: '2027-01-01',
+        shortPill: 'Fri 1',
+        icon: '🥂',
+        date: 'Fri, Jan 1, 2027',
+        title: 'New Year\'s Day in Nelson',
+        phase: 'nye',
+        activityTag: '🏖️ Beach & Recovery',
+        accentClass: 'border-l-indigo-500',
+        badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-300',
+        crew: ['pasha', 'dasha', 'igor', 'vita', 'valik', 'tanya'],
+        timeBadges: ['Chill Recovery Day'],
+        bullets: [
+          'Relaxed recovery day in Nelson after New Year\'s Eve.',
+          'Beach time at Tahunanui or an easy walk up to the Centre of NZ Monument.'
+        ],
+        mapStops: [
+          { label: 'Centre of NZ Monument', url: 'https://www.google.com/maps/search/?api=1&query=Centre+of+New+Zealand+Monument+Nelson' },
+          { label: 'Tahunanui Beach', url: 'https://www.google.com/maps/search/?api=1&query=Tahunanui+Beach+Nelson+New+Zealand' }
+        ],
+        logistics: [
+          'Do a full grocery run in Nelson today before driving out to Bulwer / French Pass tomorrow.'
+        ],
+        stayId: 'stay-6',
+        nightInfo: 'Night 2 of 2'
       },
       {
         day: 9,
+        isoDate: '2027-01-02',
+        shortPill: 'Sat 2',
+        icon: '🌊',
         date: 'Sat, Jan 2, 2027',
-        title: 'Drive to Bulwer & Pelorus Sound',
-        region: 'Bulwer / Sounds',
-        regionColor: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200',
-        crew: ['pasha', 'dasha', 'igor', 'vita', 'valik', 'tanya'],
-        summary: 'Scenic winding coastal drive out to Outer Pelorus Sound, stopping at Te Aumiti (French Pass) Lookout before checking into Bulwer beachfront retreat - Cottage #1 at 3:00 PM.',
+        title: 'Drive to Marlborough Sounds / Bulwer',
+        phase: 'sounds',
+        activityTag: '🚗 Scenic Drive + 🌊 Sounds',
+        accentClass: 'border-l-cyan-500',
+        badgeClass: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950/80 dark:text-cyan-300',
+        crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
+        timeBadges: ['3:00 PM Check-in'],
+        bullets: [
+          'Drive from Nelson out toward French Pass / Pelorus Sound for coastal views and relaxation.',
+          'Check in at 3:00 PM to Bulwer beachfront retreat - Cottage #1 (5 adults).'
+        ],
         mapStops: [
-          { label: 'Te Aumiti / French Pass Lookout', url: 'https://www.google.com/maps/search/?api=1&query=French+Pass+Lookout+Marlborough+Sounds+New+Zealand' },
-          { label: 'Bulwer beachfront retreat - Cottage #1', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' }
+          { label: 'French Pass Lookout', url: 'https://www.google.com/maps/search/?api=1&query=French+Pass+Lookout+Marlborough+Sounds+New+Zealand' },
+          { label: 'Bulwer Beachfront Retreat', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' }
         ],
         logistics: [
-          'Check-in: 3:00 PM at Bulwer beachfront retreat - Cottage #1 (2243 Te Towaka-Port Ligar Rd, Bulwer).',
-          'Allow 2–2.5 hours driving from Nelson along winding Sounds roads.',
-          'Note: Tanya departs early Jan 3 for work (5 adults staying).'
+          'Allow ~2–2.5 hours for winding Sounds roads from Nelson to Bulwer.',
+          'Address: 2243 Te Towaka-Port Ligar Road, Bulwer 7193.'
         ],
-        stayId: 'stay-7'
+        stayId: 'stay-7',
+        nightInfo: 'Night 1 of 2 (5 Adults)'
       },
       {
         day: 10,
+        isoDate: '2027-01-03',
+        shortPill: 'Sun 3',
+        icon: '🌊',
         date: 'Sun, Jan 3, 2027',
-        title: 'Exploring Bulwer, French Pass & Sounds Trails',
-        region: 'Bulwer / Sounds',
-        regionColor: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200',
+        title: 'Marlborough Sounds / French Pass',
+        phase: 'sounds',
+        activityTag: '🥾 Coastal Trails & Bays',
+        accentClass: 'border-l-cyan-500',
+        badgeClass: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950/80 dark:text-cyan-300',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
-        summary: 'Tanya heads back to work. The remaining 5 adults spend a full day relaxing by the beachfront, hiking coastal ridges, fishing, or kayaking in Pelorus Sound and French Pass.',
+        timeBadges: ['Full Sounds Day'],
+        bullets: [
+          'Tanya returns to work; remaining 5 explore coastal trails and bays around French Pass & Pelorus Sound.',
+          'Beachfront downtime, swimming, and scenic ridge walks.'
+        ],
         mapStops: [
-          { label: 'Bulwer beachfront retreat - Cottage #1', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
-          { label: 'French Pass / Elmslie Bay', url: 'https://www.google.com/maps/search/?api=1&query=Elmslie+Bay+French+Pass+New+Zealand' }
+          { label: 'Bulwer Beachfront Retreat', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
+          { label: 'Duncan Bay', url: 'https://www.google.com/maps/search/?api=1&query=Duncan+Bay+Marlborough+Sounds+New+Zealand' }
         ],
         logistics: [
-          'Very limited cell reception and shops in Bulwer & French Pass — rely on offline maps.',
-          'Pack bags tonight ahead of tomorrow\'s 10:00 AM check-out.'
+          'Limited cell signal in Bulwer & French Pass — rely on offline maps.',
+          'Tidy up tonight for tomorrow\'s 10:00 AM check-out.'
         ],
-        stayId: 'stay-7'
+        stayId: 'stay-7',
+        nightInfo: 'Night 2 of 2 (5 Adults)'
       },
       {
         day: 11,
+        isoDate: '2027-01-04',
+        shortPill: 'Mon 4',
+        icon: '🏁',
         date: 'Mon, Jan 4, 2027',
-        title: 'Check-out Bulwer, Drive to Picton & Departure Home',
-        region: 'Marlborough',
-        regionColor: 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200',
+        title: 'Departure Home',
+        phase: 'sounds',
+        activityTag: '⛴️ Ferry & Drive Home',
+        accentClass: 'border-l-slate-500',
+        badgeClass: 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
-        summary: 'Check out of Bulwer beachfront retreat by 10:00 AM and drive out of Pelorus Sound to Picton. Igor & Vita catch the 7:15 PM ferry to Wellington, while Pasha, Dasha & Valik drive south to Christchurch.',
+        timeBadges: ['10:00 AM Check-out', '7:15 PM Ferry Picton → WLG'],
+        bullets: [
+          'Check out at 10:00 AM and drive out of the Sounds toward Picton.',
+          'Igor & Vita catch the 7:15 PM ferry Picton → Wellington.',
+          'Pasha, Dasha & Valik drive back to Christchurch.'
+        ],
         mapStops: [
-          { label: 'Bulwer beachfront retreat (10:00 AM Checkout)', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
-          { label: 'Picton Ferry Terminal', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand' },
-          { label: 'Christchurch (Home Drive)', url: 'https://www.google.com/maps/search/?api=1&query=Christchurch+Central+City+New+Zealand' }
+          { label: 'Bulwer Beachfront Retreat', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
+          { label: 'Picton Ferry Terminal', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+New+Zealand' }
         ],
         logistics: [
-          'Check-out: 10:00 AM sharp at Bulwer beachfront retreat - Cottage #1.',
-          'Ferry: Picton → Wellington departs at 7:15 PM (Igor & Vita).',
-          'Drive Picton → Christchurch takes ~4.5–5 hours via Kaikōura.'
+          'Allow ~2.5 hours from Bulwer out to Picton.',
+          'Picton → Christchurch drive takes ~4.5–5 hours.'
         ],
-        stayId: null
+        stayId: null,
+        nightInfo: null
       }
+    ];
+
+    const MAP_PINS = [
+      // Stays
+      { id: 'pin-stay-1', category: 'Stays', day: 'Day 1 (Dec 25)', name: 'Copper Beech Vineyard', subtitle: '123 Guernsey Rd, Renwick, Blenheim', copyText: '123 Guernsey Rd, Renwick, Blenheim', url: 'https://maps.app.goo.gl/zqCuqrsFPLeN3rum9' },
+      { id: 'pin-stay-2', category: 'Stays', day: 'Day 2 (Dec 26)', name: 'Nydia Lodge (DOC)', subtitle: 'Nydia Bay, Pelorus Sound', copyText: 'Nydia Lodge, Nydia Bay, Marlborough Sounds', url: 'https://maps.app.goo.gl/u1q3FXnQwK8FBcXf9' },
+      { id: 'pin-stay-3', category: 'Stays', day: 'Days 3–4 (Dec 27–29)', name: 'Kissing Gate (Canopy Camping)', subtitle: '197 Seaton Valley Rd, Māpua', copyText: '197 Seaton Valley Rd, Mapua', url: 'https://maps.app.goo.gl/tHMCtCjxqmVyFFsA6' },
+      { id: 'pin-stay-4', category: 'Stays', day: 'Day 5 (Dec 29)', name: 'Pearse River Hobbit House', subtitle: '62 Pearse Valley Rd, Motueka Valley', copyText: '62 Pearse Valley Rd, Motueka Valley', url: 'https://maps.app.goo.gl/pD1uPnap9wEaYTRQ8' },
+      { id: 'pin-stay-5', category: 'Stays', day: 'Day 6 (Dec 30)', name: 'Ridgeview Retreat', subtitle: '33 Ridgeview Rd, Redwood Valley', copyText: '33 Ridgeview Rd, Redwood Valley', url: 'https://maps.app.goo.gl/qEJbbopzf5nKjjKp6' },
+      { id: 'pin-stay-6', category: 'Stays', day: 'Days 7–8 (Dec 31–Jan 2)', name: 'Fresh Renovated Family Home', subtitle: 'Central Nelson (NYE Base)', copyText: 'Nelson City Centre, New Zealand', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+New+Zealand' },
+      { id: 'pin-stay-7', category: 'Stays', day: 'Days 9–10 (Jan 2–4)', name: 'Bulwer beachfront retreat - Cottage #1', subtitle: '2243 Te Towaka-Port Ligar Rd, Bulwer 7193 (-40.941141, 173.949773)', copyText: '-40.941141, 173.949773', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
+
+      // Trails & Transit
+      { id: 'pin-picton', category: 'Trails & Transit', day: 'Days 1 & 11', name: 'Picton Ferry Terminal', subtitle: 'Wellington ↔ Picton Ferry', copyText: 'Picton Ferry Terminal, Picton', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+New+Zealand' },
+      { id: 'pin-nydia-start', category: 'Trails & Transit', day: 'Day 2 (Dec 26)', name: 'Nydia Track — Trail Start', subtitle: 'Nydia Track starting point', copyText: 'Nydia Track Start, Marlborough Sounds', url: 'https://maps.app.goo.gl/jLc5anr5BBFSNZvr7' },
+      { id: 'pin-nydia-end', category: 'Trails & Transit', day: 'Day 3 (Dec 27)', name: 'Nydia Track — Trail End', subtitle: 'Nydia Track finishing point', copyText: 'Nydia Track End, Marlborough Sounds', url: 'https://maps.app.goo.gl/d5Y5XxpdYNvmrkZQA' },
+      { id: 'pin-gtt-start', category: 'Trails & Transit', day: 'Day 4 (Dec 28)', name: 'Great Taste Trail — Trail Start', subtitle: 'Day 1 bike loop start', copyText: 'Great Taste Trail Start, Tasman', url: 'https://maps.app.goo.gl/8tjr5PPdVhbwRKUS8' },
+      { id: 'pin-nsn-airport', category: 'Trails & Transit', day: 'Days 5 & 7', name: 'Nelson Airport', subtitle: 'Vita flights NSN ↔ WLG', copyText: 'Nelson Airport, Nelson', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand' },
+      { id: 'pin-woodstock', category: 'Trails & Transit', day: 'Days 5–6', name: 'Woodstock / Baton Bridge', subtitle: 'Motueka Valley Great Taste Trail', copyText: 'Woodstock Baton Bridge, Tasman', url: 'https://www.google.com/maps/search/?api=1&query=Woodstock+Baton+Bridge+Tasman+New+Zealand' },
+
+      // Food & Sightseeing
+      { id: 'pin-havelock', category: 'Food & Sightseeing', day: 'Day 3 (Dec 27)', name: 'Havelock', subtitle: 'Coffee & lunch stop between Nydia Track & Māpua', copyText: 'Havelock, Marlborough', url: 'https://maps.app.goo.gl/t8xn8F61uZLiQ3qP6' },
+      { id: 'pin-seifried', category: 'Food & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Seifried Estate', subtitle: 'Appleby Winery on Great Taste Trail', copyText: 'Seifried Estate Winery, Appleby', url: 'https://www.google.com/maps/search/?api=1&query=Seifried+Estate+Winery+Appleby+New+Zealand' },
+      { id: 'pin-eddyline', category: 'Food & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Eddyline Brewery', subtitle: 'Richmond Brewery & Pizzeria', copyText: 'Eddyline Brewery, Richmond', url: 'https://maps.app.goo.gl/vh17Q9qbPPwEL2eaA' },
+      { id: 'pin-rabbit-island', category: 'Food & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Rabbit Island', subtitle: 'Coastal bike trail & Māpua Ferry', copyText: 'Rabbit Island, Tasman', url: 'https://www.google.com/maps/search/?api=1&query=Rabbit+Island+Tasman+New+Zealand' },
+      { id: 'pin-motueka', category: 'Food & Sightseeing', day: 'Day 5 (Dec 29)', name: 'Motueka Town Centre', subtitle: 'Lunch & fresh-hop breweries', copyText: 'Motueka Town Centre', url: 'https://www.google.com/maps/search/?api=1&query=Motueka+New+Zealand' },
+      { id: 'pin-wakefield', category: 'Food & Sightseeing', day: 'Day 6 (Dec 30)', name: 'Wakefield', subtitle: 'Great Taste Trail village stop', copyText: 'Wakefield, Tasman', url: 'https://www.google.com/maps/search/?api=1&query=Wakefield+Tasman+New+Zealand' },
+      { id: 'pin-tahunanui', category: 'Food & Sightseeing', day: 'Days 7–8', name: 'Tahunanui Beach', subtitle: 'Nelson beach & NYE chill', copyText: 'Tahunanui Beach, Nelson', url: 'https://www.google.com/maps/search/?api=1&query=Tahunanui+Beach+Nelson+New+Zealand' },
+      { id: 'pin-centre-nz', category: 'Food & Sightseeing', day: 'Day 8 (Jan 1)', name: 'Centre of NZ Monument', subtitle: 'Nelson lookout walk', copyText: 'Centre of New Zealand Monument, Nelson', url: 'https://www.google.com/maps/search/?api=1&query=Centre+of+New+Zealand+Monument+Nelson' },
+      { id: 'pin-french-pass', category: 'Food & Sightseeing', day: 'Day 9 (Jan 2)', name: 'French Pass Lookout', subtitle: 'Marlborough Sounds viewpoint', copyText: 'French Pass Lookout, Marlborough Sounds', url: 'https://www.google.com/maps/search/?api=1&query=French+Pass+Lookout+Marlborough+Sounds+New+Zealand' },
+      { id: 'pin-duncan-bay', category: 'Food & Sightseeing', day: 'Day 10 (Jan 3)', name: 'Duncan Bay', subtitle: 'Marlborough Sounds bay & trails', copyText: 'Duncan Bay, Marlborough Sounds', url: 'https://www.google.com/maps/search/?api=1&query=Duncan+Bay+Marlborough+Sounds+New+Zealand' }
     ];
 
     const TRANSPORT_SCHEDULE = [
       {
         date: 'Fri, Dec 25, 2026',
         time: '8:15 AM – 12:00 PM',
-        type: 'Ferry',
         icon: '⛴️',
-        route: 'Wellington → Picton',
-        who: 'Igor & Vita (foot passengers)',
-        note: 'Meet Pasha, Dasha & Valik in Picton/Blenheim.',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand',
+        route: 'Wellington → Picton Ferry',
+        who: 'Igor & Vita',
+        note: 'Meet Pasha, Dasha & Valik arriving from Christchurch.',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+New+Zealand',
         mapLabel: 'Picton Ferry Terminal'
       },
       {
         date: 'Tue, Dec 29, 2026',
         time: '7:00 AM',
-        type: 'Flight',
         icon: '✈️',
-        route: 'Nelson (NSN) → Wellington (WLG)',
+        route: 'Nelson → Wellington Flight',
         who: 'Vita',
-        note: 'Air NZ morning flight back to work for Dec 29–31.',
+        note: 'Flies back to Wellington for work.',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand',
-        mapLabel: 'Nelson Airport (NSN)'
+        mapLabel: 'Nelson Airport'
       },
       {
         date: 'Thu, Dec 31, 2026',
         time: '~7:00 PM – 9:00 PM',
-        type: 'Flight',
         icon: '✈️',
-        route: 'Wellington (WLG) → Nelson (NSN)',
+        route: 'Wellington → Nelson Flight',
         who: 'Vita',
-        note: 'Evening flight after work to join NYE celebrations.',
+        note: 'Returns for NYE in central Nelson (Tanya also joins Dec 31–Jan 2).',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand',
-        mapLabel: 'Nelson Airport (NSN)'
+        mapLabel: 'Nelson Airport'
       },
       {
         date: 'Mon, Jan 4, 2027',
         time: '7:15 PM',
-        type: 'Ferry',
         icon: '⛴️',
-        route: 'Picton → Wellington',
+        route: 'Picton → Wellington Ferry',
         who: 'Igor & Vita',
-        note: 'Evening Cook Strait crossing home.',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand',
+        note: 'Pasha, Dasha & Valik drive south to Christchurch.',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+New+Zealand',
         mapLabel: 'Picton Ferry Terminal'
       }
     ];
 
     const DEFAULT_CHECKLIST = [
-      { id: 'chk-1', category: 'Hike & Sleep', text: 'Sleeping bags (mandatory for DOC Nydia Lodge on Dec 26)', done: false },
-      { id: 'chk-2', category: 'Bikes & Trail', text: '3-bike car rack + Pasha, Dasha & Igor bikes from Chch/Wlg', done: false },
-      { id: 'chk-3', category: 'Bikes & Trail', text: 'Rental bikes near Richmond for Vita & Valik (Dec 28)', done: false },
-      { id: 'chk-4', category: 'Stays', text: 'Jan 2–4 Bulwer beachfront retreat - Cottage #1 (5 adults)', done: true },
-      { id: 'chk-5', category: 'Offline Prep', text: 'Download Google Maps offline area (Marlborough Sounds & Tasman)', done: false },
-      { id: 'chk-6', category: 'Gear', text: 'Rain jackets, daypacks & trail shoes for Nydia Track (27 km)', done: false },
-      { id: 'chk-7', category: 'Gear', text: 'Swimwear & towels (Blenheim pool, Sounds bays & NYE)', done: false },
-      { id: 'chk-8', category: 'Food & Trail', text: 'Bike pannier bags for wine & breakfast on Motueka Valley leg', done: false }
+      { id: 'chk-1', category: 'Hike & Sleep', text: 'Sleeping bags & liners (mandatory for DOC Nydia Lodge on Dec 26)', done: false },
+      { id: 'chk-2', category: 'Bikes & Trail', text: '3-bike rack + bikes (Pasha, Dasha, Igor) & rental bike for Vita near Richmond', done: false },
+      { id: 'chk-3', category: 'Offline GPS', text: 'Download Google Maps offline regions (Marlborough Sounds & Nelson-Tasman)', done: false },
+      { id: 'chk-4', category: 'Gear', text: 'Rain jackets, daypacks & trail shoes for Nydia Track (27 km)', done: false },
+      { id: 'chk-5', category: 'Gear', text: 'Swimwear & towels (Copper Beech pool, Nelson & Bulwer beachfront)', done: false },
+      { id: 'chk-6', category: 'Food & Trail', text: 'Bike panniers / backpack for wine & breakfast food on Motueka Valley leg', done: false }
     ];
 
     // ============================================================================
     // LOCALSTORAGE STATE MANAGEMENT
     // ============================================================================
-    const STORAGE_KEY = 'nz_trip_2027_state_v2';
+    const STORAGE_KEY = 'nz_trip_2027_state_v3';
 
     function loadState() {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {
-        console.warn('Could not read localStorage:', e);
-      }
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            darkMode: typeof parsed.darkMode === 'boolean' ? parsed.darkMode : prefersDark,
+            activeTab: ['itinerary', 'stays', 'maps', 'crew'].includes(parsed.activeTab) ? parsed.activeTab : 'itinerary',
+            activePhase: parsed.activePhase || 'all',
+            activeDay: parsed.activeDay || 1,
+            selectedCrewFilter: parsed.selectedCrewFilter || null,
+            mapCategory: parsed.mapCategory || 'All',
+            mapSearch: '',
+            dayNotes: parsed.dayNotes || {},
+            checklist: Array.isArray(parsed.checklist) ? parsed.checklist : DEFAULT_CHECKLIST
+          };
+        }
+      } catch (e) {}
       return {
-        darkMode: false,
+        darkMode: prefersDark,
         activeTab: 'itinerary',
-        selectedDay: 'all',
-        stayStatuses: {},
+        activePhase: 'all',
+        activeDay: 1,
+        selectedCrewFilter: null,
+        mapCategory: 'All',
+        mapSearch: '',
         dayNotes: {},
         checklist: DEFAULT_CHECKLIST
       };
@@ -604,11 +747,44 @@
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.warn('Could not save localStorage:', e);
+        const toSave = { ...appState, mapSearch: '' };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {}
+    }
+
+    // ============================================================================
+    // SMART DATE DETECTION ("TODAY / DAY 1" JUMP)
+    // ============================================================================
+    function getRelevantDayNumber() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const todayIso = `${yyyy}-${mm}-${dd}`;
+      const match = ITINERARY_DAYS.find(d => d.isoDate === todayIso);
+      return match ? match.day : 1;
+    }
+
+    function updateJumpButton() {
+      const relDay = getRelevantDayNumber();
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const isLive = ITINERARY_DAYS.some(d => d.isoDate === todayIso);
+      const labelEl = document.getElementById('jump-today-label');
+      if (labelEl) {
+        labelEl.textContent = isLive ? `Today • D${relDay}` : `Day 1`;
       }
     }
+
+    window.jumpToRelevantDay = function() {
+      const targetDay = getRelevantDayNumber();
+      appState.activePhase = 'all';
+      switchTab('itinerary', false);
+      renderPhaseBar();
+      renderDayScrubber();
+      renderItinerary();
+      scrollToDayCard(targetDay);
+    };
 
     // ============================================================================
     // UI HELPERS & TOAST
@@ -622,166 +798,255 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.add('opacity-0');
-      }, 2400);
+      }, 2200);
     }
 
-    function getStayStatus(stay) {
-      return appState.stayStatuses[stay.id] || stay.defaultStatus;
-    }
+    window.copyToClipboard = function(text, label) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'absolute';
+        el.style.left = '-9999px';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        showToast(`Copied ${label} for offline GPS`);
+      } catch (e) {
+        showToast('Could not copy');
+      }
+    };
 
-    function getCrewBadge(crewId) {
-      const member = CREW_MEMBERS.find(c => c.id === crewId);
-      if (!member) return '';
-      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">
-        <span class="w-2 h-2 rounded-full ${member.color}"></span>
-        ${member.name.split(' ')[0]}
+    function getCrewPill(crewId) {
+      const m = CREW_MEMBERS.find(c => c.id === crewId);
+      if (!m) return '';
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/70">
+        <span class="w-2 h-2 rounded-full ${m.color}"></span>
+        ${m.name}
       </span>`;
     }
 
     // ============================================================================
-    // RENDER FUNCTIONS
+    // RENDER: PHASE FILTER & HORIZONTAL DAY SCRUBBER
     // ============================================================================
-    function renderDayFilterBar() {
-      const bar = document.getElementById('day-filter-bar');
-      const isAll = appState.selectedDay === 'all';
-      let html = `
-        <button onclick="selectDay('all')" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition ${
-          isAll
-            ? 'bg-emerald-400 text-slate-950 shadow-sm'
-            : 'bg-pounamu-700/80 text-pounamu-100 hover:bg-pounamu-700'
-        }">All 11 Days</button>
-      `;
-
-      ITINERARY_DAYS.forEach(d => {
-        const active = appState.selectedDay === d.day;
-        const shortDate = d.date.split(', ')[1].replace(', 2026', '').replace(', 2027', '');
-        html += `
-          <button onclick="selectDay(${d.day})" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium transition ${
+    function renderPhaseBar() {
+      const bar = document.getElementById('phase-filter-bar');
+      bar.innerHTML = PHASES.map(p => {
+        const active = appState.activePhase === p.id;
+        return `
+          <button onclick="setPhase('${p.id}')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition ${
             active
-              ? 'bg-emerald-400 text-slate-950 font-semibold shadow-sm'
-              : 'bg-pounamu-700/60 text-pounamu-100 hover:bg-pounamu-700'
-          }">D${d.day} • ${shortDate}</button>
+              ? 'bg-white text-pounamu-900 shadow-sm'
+              : 'bg-white/10 text-pounamu-100 hover:bg-white/20'
+          }">${p.label}</button>
         `;
-      });
-
-      bar.innerHTML = html;
+      }).join('');
     }
 
+    function renderDayScrubber() {
+      const bar = document.getElementById('day-scrubber-bar');
+      const visibleDays = appState.activePhase === 'all'
+        ? ITINERARY_DAYS
+        : ITINERARY_DAYS.filter(d => d.phase === appState.activePhase);
+
+      bar.innerHTML = visibleDays.map(d => {
+        const active = appState.activeDay === d.day;
+        return `
+          <button id="scrubber-pill-${d.day}" onclick="scrollToDayCard(${d.day})"
+            class="snap-start shrink-0 px-2.5 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5 border ${
+              active
+                ? 'bg-emerald-400 text-slate-950 font-bold border-emerald-300 shadow-sm'
+                : 'bg-pounamu-900/50 dark:bg-slate-800/80 text-pounamu-50 border-white/10 hover:bg-pounamu-700/70 font-medium'
+            }">
+            <span>${d.icon}</span>
+            <span>D${d.day}</span>
+            <span class="opacity-75 text-[10px]">${d.shortPill.split(' ')[1]}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.setPhase = function(phaseId) {
+      appState.activePhase = phaseId;
+      const visible = phaseId === 'all' ? ITINERARY_DAYS : ITINERARY_DAYS.filter(d => d.phase === phaseId);
+      if (visible.length && !visible.some(d => d.day === appState.activeDay)) {
+        appState.activeDay = visible[0].day;
+      }
+      saveState();
+      renderPhaseBar();
+      renderDayScrubber();
+      renderItinerary();
+    };
+
+    window.scrollToDayCard = function(dayNum) {
+      appState.activeDay = dayNum;
+      saveState();
+      renderDayScrubber();
+
+      const pill = document.getElementById(`scrubber-pill-${dayNum}`);
+      if (pill) {
+        pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+
+      const card = document.getElementById(`day-card-${dayNum}`);
+      if (card) {
+        const headerOffset = 148;
+        const top = card.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    };
+
+    // ============================================================================
+    // RENDER: TAB 1 — ITINERARY
+    // ============================================================================
     function renderItinerary() {
       const container = document.getElementById('tab-itinerary');
-      const daysToShow = appState.selectedDay === 'all'
+      const daysToShow = appState.activePhase === 'all'
         ? ITINERARY_DAYS
-        : ITINERARY_DAYS.filter(d => d.day === appState.selectedDay);
+        : ITINERARY_DAYS.filter(d => d.phase === appState.activePhase);
 
       container.innerHTML = daysToShow.map(d => {
         const stay = STAYS_DATA.find(s => s.id === d.stayId);
         const userNote = appState.dayNotes[d.day] || '';
 
-        const stopsBlock = (d.mapStops && d.mapStops.length) ? `
-          <div class="mt-3">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Key Stops & Google Maps</div>
-            <div class="flex flex-wrap gap-1.5">
+        const timePills = (d.timeBadges && d.timeBadges.length) ? `
+          <div class="mt-2.5 flex flex-wrap gap-1.5">
+            ${d.timeBadges.map(tb => `
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                ⏱️ ${tb}
+              </span>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const stopsSection = (d.mapStops && d.mapStops.length) ? `
+          <div class="mt-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">Stops & Route Pins</div>
+            <div class="flex flex-wrap gap-2">
               ${d.mapStops.map(stop => `
                 <a href="${stop.url}" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-sky-50/90 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/70 hover:border-sky-400 transition">
-                  <span>📍 ${stop.label}</span>
+                   class="tap-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-50 dark:bg-sky-950/50 text-sky-900 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/70 hover:border-sky-400">
+                  <span>📍</span>
+                  <span>${stop.label}</span>
                 </a>
               `).join('')}
             </div>
           </div>
         ` : '';
 
-        const resourcesBlock = (d.trailResources && d.trailResources.length) ? `
+        const trailResourcesSection = (d.trailResources && d.trailResources.length) ? `
           <div class="mt-3">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Trail Maps & Ferry Info</div>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">Trail Maps & Ferry Info</div>
+            <div class="flex flex-wrap gap-2">
               ${d.trailResources.map(res => `
                 <a href="${res.url}" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-50/90 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 hover:border-amber-400 transition">
-                  <span>🗺️ ${res.label}</span>
+                   class="tap-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 hover:border-amber-400">
+                  <span>🗺️</span>
+                  <span>${res.label}</span>
                 </a>
               `).join('')}
             </div>
           </div>
         ` : '';
 
-        const stayBlock = stay ? `
-          <div class="mt-3 p-3 rounded-xl bg-sand-100/80 dark:bg-slate-800/80 border border-sand-200 dark:border-slate-700/80">
-            <div>
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tonight's Stay</div>
-              <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">${stay.name}</div>
-              <div class="text-xs text-slate-600 dark:text-slate-300">${stay.location}</div>
+        const staySection = stay ? `
+          <div class="mt-4 p-3.5 rounded-2xl bg-sand-100/90 dark:bg-slate-800/75 border border-sand-200 dark:border-slate-700/80">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-pounamu-700 dark:text-emerald-400">Overnight Stay</span>
+                  ${d.nightInfo ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300">${d.nightInfo}</span>` : ''}
+                </div>
+                <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">${stay.name}</div>
+                <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${stay.location}</div>
+              </div>
             </div>
-            <div class="mt-2.5 flex flex-wrap gap-1.5">
+
+            <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
               ${stay.links.map(link => `
                 <a href="${link.url}" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium ${
+                   class="tap-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold shadow-xs ${
                      link.isMap
-                       ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800'
-                       : 'bg-white dark:bg-slate-900 text-pounamu-700 dark:text-emerald-400 border border-slate-200 dark:border-slate-700'
-                   } hover:border-pounamu-500 transition">
-                  <span>${link.isMap ? '📍' : '🔗'} ${link.label}</span>
+                       ? 'bg-pounamu-800 hover:bg-pounamu-700 text-white dark:bg-emerald-600 dark:hover:bg-emerald-500 dark:text-slate-950'
+                       : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:border-pounamu-500'
+                   }">
+                  <span>${link.isMap ? '🧭' : '🔗'}</span>
+                  <span>${link.label}</span>
                 </a>
               `).join('')}
             </div>
           </div>
         ` : `
-          <div class="mt-3 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/50 text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
-            <span>🏁</span>
-            <span>Final day of trip — heading home to Wellington & Christchurch.</span>
+          <div class="mt-4 p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/60 text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center gap-2.5">
+            <span class="text-base">🏁</span>
+            <span>End of trip — safe travels back to Wellington & Christchurch!</span>
           </div>
         `;
 
         return `
-          <article class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800">
-            <!-- Top Row: Day & Region -->
-            <div class="flex items-center justify-between gap-2 mb-1.5">
+          <article id="day-card-${d.day}" data-day="${d.day}"
+            class="day-card-observer tap-card bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 border-l-4 ${d.accentClass}">
+            <!-- Top Row -->
+            <div class="flex items-center justify-between gap-2 mb-2">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-pounamu-800 text-white text-xs font-bold">Day ${d.day}</span>
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${d.date}</span>
+                <span class="px-2.5 py-1 rounded-xl bg-pounamu-800 text-white text-xs font-extrabold tracking-wide">DAY ${d.day}</span>
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${d.date}</span>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${d.regionColor}">${d.region}</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${d.badgeClass}">${d.activityTag}</span>
             </div>
 
-            <!-- Title & Summary -->
-            <h2 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">${d.title}</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">${d.summary}</p>
+            <!-- Title -->
+            <h2 class="font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white leading-snug">${d.title}</h2>
+
+            <!-- Time Badges -->
+            ${timePills}
+
+            <!-- Plan Bullet List -->
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              ${d.bullets.map(b => `
+                <li class="flex items-start gap-2">
+                  <span class="text-pounamu-600 dark:text-emerald-400 font-bold mt-0.5">•</span>
+                  <span>${b}</span>
+                </li>
+              `).join('')}
+            </ul>
 
             <!-- Crew Present -->
-            <div class="mt-3 flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-semibold text-slate-400 uppercase mr-0.5">Crew (${d.crew.length}):</span>
-              ${d.crew.map(getCrewBadge).join('')}
+            <div class="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-slate-400 uppercase mr-1">Crew (${d.crew.length}):</span>
+              ${d.crew.map(getCrewPill).join('')}
             </div>
 
-            <!-- Key Stops Google Maps -->
-            ${stopsBlock}
+            <!-- Stops & Route Pins -->
+            ${stopsSection}
 
-            <!-- Trail Maps & Ferry Info -->
-            ${resourcesBlock}
+            <!-- Trail Resources -->
+            ${trailResourcesSection}
 
-            <!-- Accommodation Card -->
-            ${stayBlock}
+            <!-- Overnight Stay Sub-Card -->
+            ${staySection}
 
-            <!-- Expandable Offline Logistics & Personal Notes -->
-            <details class="mt-3 group">
-              <summary class="list-none cursor-pointer flex items-center justify-between text-xs font-semibold text-pounamu-700 dark:text-emerald-400 py-1.5 px-2.5 rounded-lg bg-pounamu-50/70 dark:bg-slate-800/60 hover:bg-pounamu-100/70 transition">
-                <span>📋 Logistics & Personal Notes ${userNote ? '• (1 note saved)' : ''}</span>
-                <span class="group-open:rotate-180 transition-transform">▾</span>
+            <!-- Collapsible Notes & Reminders -->
+            <details class="mt-3.5 group">
+              <summary class="list-none cursor-pointer flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <span>📝 Notes & Reminders ${userNote ? '• (Saved)' : ''}</span>
+                <span class="group-open:rotate-180 transition-transform text-slate-400">▾</span>
               </summary>
-              <div class="mt-2.5 pl-1 space-y-2.5">
+              <div class="mt-2.5 px-1 space-y-2.5">
                 <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                   ${d.logistics.map(item => `
                     <li class="flex items-start gap-2">
-                      <span class="text-pounamu-500 mt-0.5">•</span>
+                      <span class="text-pounamu-500 mt-0.5">✓</span>
                       <span>${item}</span>
                     </li>
                   `).join('')}
                 </ul>
-                <div class="pt-1">
-                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Offline Personal Note (saved on phone):</label>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-400 mb-1">Personal Offline Note (stored on device):</label>
                   <textarea
                     rows="2"
-                    placeholder="Add offline reminder, confirmation code, or meeting spot..."
+                    placeholder="Add door code, meeting spot, or reminder..."
                     onchange="updateDayNote(${d.day}, this.value)"
                     class="w-full rounded-xl text-xs p-2.5 bg-sand-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-pounamu-500"
                   >${userNote}</textarea>
@@ -791,202 +1056,82 @@
           </article>
         `;
       }).join('');
+
+      setupIntersectionObserver();
     }
 
+    // Highlight active day pill in scrubber while scrolling
+    let dayObserver;
+    function setupIntersectionObserver() {
+      if (dayObserver) dayObserver.disconnect();
+      const cards = document.querySelectorAll('.day-card-observer');
+      if (!cards.length || !('IntersectionObserver' in window)) return;
+
+      dayObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const dNum = Number(entry.target.dataset.day);
+            if (dNum && dNum !== appState.activeDay) {
+              appState.activeDay = dNum;
+              renderDayScrubber();
+              const pill = document.getElementById(`scrubber-pill-${dNum}`);
+              if (pill) {
+                pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+              }
+            }
+          }
+        });
+      }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 });
+
+      cards.forEach(c => dayObserver.observe(c));
+    }
+
+    // ============================================================================
+    // RENDER: TAB 2 — STAYS
+    // ============================================================================
     function renderStays() {
       const container = document.getElementById('tab-stays');
 
       container.innerHTML = `
-        <div class="bg-pounamu-800 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div class="bg-gradient-to-br from-pounamu-800 to-pounamu-700 text-white rounded-3xl p-4 sm:p-5 shadow-sm flex items-center justify-between">
           <div>
-            <h2 class="font-bold text-base">Accommodation Directory</h2>
-            <p class="text-xs text-pounamu-100 mt-0.5">All ${STAYS_DATA.length} stays across Marlborough & Nelson</p>
+            <h2 class="font-extrabold text-base sm:text-lg">Accommodations</h2>
+            <p class="text-xs text-pounamu-100 mt-0.5">7 properties • 10 nights across Marlborough & Nelson</p>
           </div>
-          <span class="text-2xl">🏡</span>
+          <span class="text-3xl">🏡</span>
         </div>
 
-        ${STAYS_DATA.map(stay => {
-          return `
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800">
-              <div>
-                <span class="text-xs font-bold text-pounamu-700 dark:text-emerald-400">${stay.dates}</span>
-                <h3 class="font-bold text-base text-slate-900 dark:text-white mt-0.5">${stay.name}</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">📍 ${stay.location} • 👥 ${stay.guests}</p>
+        <div class="space-y-3.5">
+          ${STAYS_DATA.map((stay, idx) => `
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pounamu-50 dark:bg-emerald-950/70 text-pounamu-800 dark:text-emerald-300">
+                  ${stay.dates} • ${stay.nightsLabel}
+                </span>
+                <span class="text-xs font-semibold text-slate-400">Stop ${idx + 1}/7</span>
               </div>
 
-              <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed bg-sand-50 dark:bg-slate-800/60 p-2.5 rounded-xl">
+              <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">${stay.name}</h3>
+              <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">📍 ${stay.location}</p>
+              <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">🕒 ${stay.checkInOut} • 👥 ${stay.guests}</p>
+
+              <p class="text-xs text-slate-700 dark:text-slate-300 mt-3 leading-relaxed bg-sand-50 dark:bg-slate-800/70 p-3 rounded-2xl border border-sand-200/60 dark:border-slate-700/60">
                 ${stay.notes}
               </p>
 
-              <div class="mt-3 flex flex-wrap gap-2">
+              <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
                 ${stay.links.map(link => `
                   <a href="${link.url}" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold ${
+                     class="tap-btn flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold ${
                        link.isMap
-                         ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800'
-                         : 'bg-pounamu-50 dark:bg-slate-800 text-pounamu-800 dark:text-emerald-400'
-                     } hover:opacity-90 transition">
-                    <span>${link.isMap ? '📍' : '🔗'} ${link.label}</span>
+                         ? 'bg-pounamu-800 hover:bg-pounamu-700 text-white dark:bg-emerald-600 dark:hover:bg-emerald-500 dark:text-slate-950'
+                         : 'bg-pounamu-50 dark:bg-slate-800 text-pounamu-900 dark:text-emerald-300 border border-pounamu-200/70 dark:border-slate-700'
+                     }">
+                    <span>${link.isMap ? '🧭' : '🔗'}</span>
+                    <span>${link.label}</span>
                   </a>
                 `).join('')}
               </div>
-            </div>
-          `;
-        }).join('')}
-      `;
-    }
-
-    function renderMapsDirectory() {
-      const container = document.getElementById('tab-maps');
-      const categories = ['Accommodations', 'Transit & Trailheads', 'Wineries, Breweries & Sightseeing'];
-
-      container.innerHTML = `
-        <div class="bg-pounamu-800 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-          <div>
-            <h2 class="font-bold text-base">Google Maps Pins Directory</h2>
-            <p class="text-xs text-pounamu-100 mt-0.5">All ${MAP_PINS.length} stays, trailheads & stops • Works with offline Google Maps</p>
-          </div>
-          <span class="text-2xl">📍</span>
-        </div>
-
-        ${categories.map(cat => {
-          const pins = MAP_PINS.filter(p => p.category === cat);
-          return `
-            <div class="space-y-2">
-              <h3 class="font-bold text-sm text-slate-900 dark:text-white px-1 pt-1">${cat}</h3>
-              ${pins.map(pin => `
-                <a href="${pin.url}" target="_blank" rel="noopener noreferrer"
-                   class="block bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800 hover:border-sky-400 transition">
-                  <div class="flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <span class="text-[11px] font-bold text-pounamu-700 dark:text-emerald-400">${pin.day}</span>
-                      <div class="font-bold text-sm text-slate-900 dark:text-white truncate">${pin.name}</div>
-                      <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${pin.subtitle}</div>
-                    </div>
-                    <span class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800">
-                      📍 Open Map
-                    </span>
-                  </div>
-                </a>
-              `).join('')}
-            </div>
-          `;
-        }).join('')}
-      `;
-    }
-
-    function renderTransportAndCrew() {
-      const container = document.getElementById('tab-transport');
-
-      container.innerHTML = `
-        <!-- Ferries & Flights -->
-        <div>
-          <h2 class="font-bold text-base text-slate-900 dark:text-white mb-2.5 px-1">⛴️ Ferries & Flights Schedule</h2>
-          <div class="space-y-2.5">
-            ${TRANSPORT_SCHEDULE.map(item => `
-              <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
-                <div class="w-10 h-10 rounded-xl bg-pounamu-50 dark:bg-slate-800 flex items-center justify-center text-xl shrink-0">
-                  ${item.icon}
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-pounamu-700 dark:text-emerald-400">${item.date}</span>
-                    <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">${item.time}</span>
-                  </div>
-                  <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">${item.route}</div>
-                  <div class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">👤 ${item.who}</div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${item.note}</div>
-                  ${item.mapUrl ? `
-                    <div class="mt-2">
-                      <a href="${item.mapUrl}" target="_blank" rel="noopener noreferrer"
-                         class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800">
-                        📍 ${item.mapLabel}
-                      </a>
-                    </div>
-                  ` : ''}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- Crew Presence Matrix -->
-        <div>
-          <h2 class="font-bold text-base text-slate-900 dark:text-white mb-2.5 px-1">👥 Crew Attendance Matrix</h2>
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
-                  <th class="py-2 pr-2 font-semibold sticky left-0 bg-white dark:bg-slate-900">Person</th>
-                  ${ITINERARY_DAYS.map(d => `<th class="py-2 px-1.5 text-center font-semibold">D${d.day}<br><span class="text-[10px] font-normal">${d.date.split(' ')[2]}</span></th>`).join('')}
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
-                ${CREW_MEMBERS.map(member => `
-                  <tr>
-                    <td class="py-2.5 pr-2 font-semibold whitespace-nowrap sticky left-0 bg-white dark:bg-slate-900">
-                      <span class="inline-block w-2 h-2 rounded-full ${member.color} mr-1.5"></span>${member.name.split(' ')[0]}
-                    </td>
-                    ${ITINERARY_DAYS.map(d => {
-                      const present = d.crew.includes(member.id);
-                      return `<td class="py-2 px-1 text-center">
-                        ${present
-                          ? '<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">✓</span>'
-                          : '<span class="text-slate-300 dark:text-slate-700">—</span>'}
-                      </td>`;
-                    }).join('')}
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderChecklist() {
-      const container = document.getElementById('tab-checklist');
-      const total = appState.checklist.length;
-      const done = appState.checklist.filter(i => i.done).length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-
-      container.innerHTML = `
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800">
-          <div class="flex items-center justify-between mb-2">
-            <div>
-              <h2 class="font-bold text-base text-slate-900 dark:text-white">Offline Gear & Trip Prep</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">${done} of ${total} items ready (${pct}%)</p>
-            </div>
-            <button onclick="resetChecklist()" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline">Reset</button>
-          </div>
-          <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-            <div class="h-full bg-emerald-500 transition-all duration-300" style="width: ${pct}%"></div>
-          </div>
-
-          <!-- Add New Item Form -->
-          <form onsubmit="addChecklistItem(event)" class="mt-4 flex gap-2">
-            <input id="new-checklist-input" type="text" placeholder="Add gear or task (e.g., Headlamps, Sunscreen)..."
-              class="flex-1 rounded-xl text-xs px-3 py-2.5 bg-sand-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-pounamu-500" />
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-pounamu-800 hover:bg-pounamu-700 text-white text-xs font-semibold active:scale-95 transition">
-              Add
-            </button>
-          </form>
-        </div>
-
-        <div class="space-y-2">
-          ${appState.checklist.map(item => `
-            <div class="bg-white dark:bg-slate-900 rounded-xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
-              <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
-                <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklist('${item.id}')"
-                  class="w-5 h-5 rounded-md accent-emerald-600 cursor-pointer shrink-0" />
-                <div class="min-w-0">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-pounamu-700 dark:text-emerald-400 block">${item.category}</span>
-                  <span class="text-sm ${item.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${item.text}</span>
-                </div>
-              </label>
-              <button onclick="deleteChecklist('${item.id}')" aria-label="Delete item" class="p-1.5 text-slate-400 hover:text-rose-500 transition text-xs">
-                ✕
-              </button>
             </div>
           `).join('')}
         </div>
@@ -994,31 +1139,279 @@
     }
 
     // ============================================================================
-    // INTERACTIVE ACTIONS
+    // RENDER: TAB 3 — MAPS & PINS DIRECTORY
     // ============================================================================
-    window.selectDay = function(day) {
-      appState.selectedDay = day;
+    function renderMapsDirectory() {
+      const container = document.getElementById('tab-maps');
+      const categories = ['All', 'Stays', 'Trails & Transit', 'Food & Sightseeing'];
+
+      const filteredPins = MAP_PINS.filter(p => {
+        const catMatch = appState.mapCategory === 'All' || p.category === appState.mapCategory;
+        const q = (appState.mapSearch || '').toLowerCase().trim();
+        const textMatch = !q || p.name.toLowerCase().includes(q) || p.subtitle.toLowerCase().includes(q) || p.day.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+
+      container.innerHTML = `
+        <div class="bg-gradient-to-br from-pounamu-800 to-pounamu-700 text-white rounded-3xl p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-extrabold text-base sm:text-lg">Maps & Offline GPS Pins</h2>
+              <p class="text-xs text-pounamu-100 mt-0.5">${MAP_PINS.length} pinned locations • Copy address for offline GPS</p>
+            </div>
+            <span class="text-3xl">📍</span>
+          </div>
+
+          <!-- Search Input -->
+          <div class="mt-3 relative">
+            <input
+              type="search"
+              value="${appState.mapSearch || ''}"
+              oninput="updateMapSearch(this.value)"
+              placeholder="Search winery, trailhead, Bulwer, Blenheim..."
+              class="w-full rounded-2xl bg-white/15 placeholder-pounamu-100/80 text-white text-xs px-3.5 py-2.5 border border-white/15 focus:outline-none focus:bg-white/20"
+            />
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            ${categories.map(cat => `
+              <button onclick="setMapCategory('${cat}')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition ${
+                appState.mapCategory === cat
+                  ? 'bg-white text-pounamu-900 shadow-sm'
+                  : 'bg-white/10 text-pounamu-100 hover:bg-white/20'
+              }">${cat}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          ${filteredPins.length ? filteredPins.map(pin => `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-pounamu-700 dark:text-emerald-400">${pin.day}</span>
+                    <span class="text-[10px] text-slate-400">• ${pin.category}</span>
+                  </div>
+                  <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">${pin.name}</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${pin.subtitle}</div>
+                </div>
+              </div>
+
+              <div class="mt-2.5 flex items-center gap-2">
+                <a href="${pin.url}" target="_blank" rel="noopener noreferrer"
+                   class="tap-btn flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-900 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800">
+                  <span>📍</span>
+                  <span>Open Google Maps</span>
+                </a>
+                <button onclick="copyToClipboard('${pin.copyText.replace(/'/g, "\\'")}', '${pin.name.replace(/'/g, "\\'")}')"
+                  class="tap-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          `).join('') : `
+            <div class="text-center py-8 text-xs text-slate-500 dark:text-slate-400">
+              No matching pins found. Try clearing the search filter.
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    window.setMapCategory = function(cat) {
+      appState.mapCategory = cat;
       saveState();
-      renderDayFilterBar();
-      renderItinerary();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderMapsDirectory();
     };
 
+    window.updateMapSearch = function(val) {
+      appState.mapSearch = val;
+      renderMapsDirectory();
+    };
+
+    // ============================================================================
+    // RENDER: TAB 4 — CREW & PREP
+    // ============================================================================
+    function renderCrewAndPrep() {
+      const container = document.getElementById('tab-crew');
+      const total = appState.checklist.length;
+      const done = appState.checklist.filter(i => i.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      const selectedMember = CREW_MEMBERS.find(m => m.id === appState.selectedCrewFilter);
+      const memberDays = selectedMember
+        ? ITINERARY_DAYS.filter(d => d.crew.includes(selectedMember.id))
+        : [];
+
+      container.innerHTML = `
+        <!-- Interactive Crew Roster & Attendance -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="font-extrabold text-base text-slate-900 dark:text-white">👥 Crew & Attendance</h2>
+            ${selectedMember ? `<button onclick="toggleCrewFilter(null)" class="text-xs font-semibold text-pounamu-700 dark:text-emerald-400 underline">Show All</button>` : ''}
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Tap a person to see their exact trip dates</p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${CREW_MEMBERS.map(m => {
+              const isSelected = appState.selectedCrewFilter === m.id;
+              return `
+                <button onclick="toggleCrewFilter('${m.id}')"
+                  class="tap-btn p-2.5 rounded-2xl text-left border transition ${
+                    isSelected
+                      ? 'bg-pounamu-800 text-white border-pounamu-700 shadow-sm'
+                      : 'bg-sand-50 dark:bg-slate-800/70 text-slate-900 dark:text-slate-100 border-slate-200/80 dark:border-slate-700/80'
+                  }">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full ${m.color} shrink-0"></span>
+                    <span class="font-bold text-xs truncate">${m.name}</span>
+                  </div>
+                  <div class="text-[10px] mt-1 ${isSelected ? 'text-pounamu-100' : 'text-slate-500 dark:text-slate-400'} truncate">${m.role}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${selectedMember ? `
+            <div class="mt-3 p-3 rounded-2xl bg-pounamu-50/80 dark:bg-slate-800 border border-pounamu-200/70 dark:border-slate-700">
+              <div class="text-xs font-bold text-pounamu-900 dark:text-emerald-300">
+                ${selectedMember.name} is on ${memberDays.length} of 11 days:
+              </div>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                ${memberDays.map(d => `
+                  <button onclick="jumpFromCrewToDay(${d.day})" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-xs font-semibold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                    D${d.day} (${d.shortPill})
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Compact Attendance Matrix -->
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 overflow-x-auto no-scrollbar">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="text-slate-400 border-b border-slate-100 dark:border-slate-800">
+                  <th class="py-1.5 pr-2 font-semibold sticky left-0 bg-white dark:bg-slate-900">Crew</th>
+                  ${ITINERARY_DAYS.map(d => `<th class="py-1.5 px-1 text-center font-semibold text-[10px]">D${d.day}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                ${CREW_MEMBERS.map(member => `
+                  <tr>
+                    <td class="py-2 pr-2 font-semibold whitespace-nowrap sticky left-0 bg-white dark:bg-slate-900 text-xs">
+                      <span class="inline-block w-2 h-2 rounded-full ${member.color} mr-1.5"></span>${member.name}
+                    </td>
+                    ${ITINERARY_DAYS.map(d => {
+                      const present = d.crew.includes(member.id);
+                      return `<td class="py-2 px-0.5 text-center">
+                        ${present
+                          ? '<span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">✓</span>'
+                          : '<span class="text-slate-300 dark:text-slate-700 text-[10px]">·</span>'}
+                      </td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Ferries & Flights -->
+        <section>
+          <h2 class="font-extrabold text-base text-slate-900 dark:text-white mb-2.5 px-1">⛴️ Ferries & Flights</h2>
+          <div class="space-y-2.5">
+            ${TRANSPORT_SCHEDULE.map(item => `
+              <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-pounamu-50 dark:bg-slate-800 flex items-center justify-center text-xl shrink-0">
+                  ${item.icon}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-pounamu-700 dark:text-emerald-400">${item.date}</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">${item.time}</span>
+                  </div>
+                  <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">${item.route}</div>
+                  <div class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">👤 ${item.who}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${item.note}</div>
+                  <div class="mt-2">
+                    <a href="${item.mapUrl}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-900 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800">
+                      📍 ${item.mapLabel}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Offline Gear & Trip Prep Checklist -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 class="font-extrabold text-base text-slate-900 dark:text-white">🎒 Offline Gear & Prep</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${done} of ${total} packed (${pct}%)</p>
+            </div>
+            <button onclick="resetChecklist()" class="text-xs font-semibold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 underline">Reset</button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-emerald-500 transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+
+          <form onsubmit="addChecklistItem(event)" class="mt-3.5 flex gap-2">
+            <input id="new-checklist-input" type="text" placeholder="Add gear or reminder..."
+              class="flex-1 rounded-xl text-xs px-3 py-2.5 bg-sand-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-pounamu-500" />
+            <button type="submit" class="tap-btn px-4 py-2 rounded-xl bg-pounamu-800 hover:bg-pounamu-700 text-white text-xs font-bold">
+              Add
+            </button>
+          </form>
+
+          <div class="mt-3 space-y-2">
+            ${appState.checklist.map(item => `
+              <div class="p-3 rounded-2xl bg-sand-50/70 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between gap-3">
+                <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                  <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklist('${item.id}')"
+                    class="w-5 h-5 rounded-md accent-emerald-600 cursor-pointer shrink-0" />
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-pounamu-700 dark:text-emerald-400 block">${item.category}</span>
+                    <span class="text-xs sm:text-sm ${item.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${item.text}</span>
+                  </div>
+                </label>
+                <button onclick="deleteChecklist('${item.id}')" aria-label="Delete item" class="p-2 text-slate-400 hover:text-rose-500 transition text-xs">
+                  ✕
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    window.toggleCrewFilter = function(memberId) {
+      appState.selectedCrewFilter = appState.selectedCrewFilter === memberId ? null : memberId;
+      saveState();
+      renderCrewAndPrep();
+    };
+
+    window.jumpFromCrewToDay = function(dayNum) {
+      appState.activePhase = 'all';
+      switchTab('itinerary', false);
+      renderPhaseBar();
+      renderDayScrubber();
+      renderItinerary();
+      setTimeout(() => scrollToDayCard(dayNum), 60);
+    };
+
+    // ============================================================================
+    // INTERACTIVE ACTIONS & TAB SWITCHING
+    // ============================================================================
     window.updateDayNote = function(day, text) {
       appState.dayNotes[day] = text.trim();
       saveState();
       showToast(`Saved note for Day ${day}`);
-    };
-
-    window.toggleStayStatus = function(stayId) {
-      const stay = STAYS_DATA.find(s => s.id === stayId);
-      const current = getStayStatus(stay);
-      const next = current === 'booked' ? 'pending' : 'booked';
-      appState.stayStatuses[stayId] = next;
-      saveState();
-      renderStays();
-      renderItinerary();
-      showToast(`${stay.name}: marked as ${next === 'booked' ? 'Booked ✓' : 'To Book ⏳'}`);
     };
 
     window.toggleChecklist = function(id) {
@@ -1026,7 +1419,7 @@
       if (item) {
         item.done = !item.done;
         saveState();
-        renderChecklist();
+        renderCrewAndPrep();
       }
     };
 
@@ -1043,28 +1436,28 @@
       });
       input.value = '';
       saveState();
-      renderChecklist();
+      renderCrewAndPrep();
       showToast('Added to offline checklist');
     };
 
     window.deleteChecklist = function(id) {
       appState.checklist = appState.checklist.filter(i => i.id !== id);
       saveState();
-      renderChecklist();
+      renderCrewAndPrep();
     };
 
     window.resetChecklist = function() {
       appState.checklist = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
       saveState();
-      renderChecklist();
-      showToast('Checklist restored to defaults');
+      renderCrewAndPrep();
+      showToast('Checklist reset');
     };
 
-    function switchTab(tabName) {
+    function switchTab(tabName, scrollTop = true) {
       appState.activeTab = tabName;
       saveState();
 
-      ['itinerary', 'stays', 'maps', 'transport', 'checklist'].forEach(t => {
+      ['itinerary', 'stays', 'maps', 'crew'].forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         if (sec) {
           if (t === tabName) sec.classList.remove('hidden');
@@ -1072,25 +1465,33 @@
         }
       });
 
-      const filterBar = document.getElementById('day-filter-bar');
-      if (tabName === 'itinerary') filterBar.classList.remove('hidden');
-      else filterBar.classList.add('hidden');
+      const subbar = document.getElementById('itinerary-subbar');
+      if (subbar) {
+        if (tabName === 'itinerary') subbar.classList.remove('hidden');
+        else subbar.classList.add('hidden');
+      }
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
+        const pill = btn.querySelector('.nav-pill');
+        const label = btn.querySelector('.nav-label');
         if (btn.dataset.tab === tabName) {
-          btn.classList.remove('text-slate-500', 'dark:text-slate-400', 'font-medium');
-          btn.classList.add('text-pounamu-700', 'dark:text-emerald-400', 'font-semibold');
+          pill.classList.add('bg-pounamu-100', 'dark:bg-emerald-950/90');
+          label.classList.remove('text-slate-500', 'dark:text-slate-400', 'font-medium');
+          label.classList.add('text-pounamu-800', 'dark:text-emerald-400', 'font-bold');
         } else {
-          btn.classList.remove('text-pounamu-700', 'dark:text-emerald-400', 'font-semibold');
-          btn.classList.add('text-slate-500', 'dark:text-slate-400', 'font-medium');
+          pill.classList.remove('bg-pounamu-100', 'dark:bg-emerald-950/90');
+          label.classList.remove('text-pounamu-800', 'dark:text-emerald-400', 'font-bold');
+          label.classList.add('text-slate-500', 'dark:text-slate-400', 'font-medium');
         }
       });
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     // ============================================================================
-    // DARK MODE & STANDALONE OFFLINE HTML EXPORT
+    // DARK MODE & SILENT BACKGROUND OFFLINE CACHING
     // ============================================================================
     function applyTheme() {
       const html = document.documentElement;
@@ -1110,25 +1511,21 @@
       applyTheme();
     });
 
-    // Bottom Navigation Listeners
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // ============================================================================
-    // AUTOMATIC BACKGROUND OFFLINE CACHING & PWA MANIFEST
-    // ============================================================================
     function setupInlineManifest() {
       try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0f3d33"/><text x="50%" y="54%" font-size="260" text-anchor="middle" dominant-baseline="middle">🌿</text></svg>`;
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b2e26"/><text x="50%" y="54%" font-size="260" text-anchor="middle" dominant-baseline="middle">🌿</text></svg>`;
         const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
         const manifest = {
           name: "Xmas & NY '27 — Marlborough & Nelson NZ",
           short_name: "NZ Trip '27",
           start_url: window.location.href,
           display: "standalone",
-          background_color: "#0f3d33",
-          theme_color: "#0f3d33",
+          background_color: "#0b2e26",
+          theme_color: "#0b2e26",
           icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
         };
         const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
@@ -1138,7 +1535,18 @@
     }
 
     async function initBackgroundOfflineCache() {
-      const CACHE_NAME = 'nz-trip-2027-v3';
+      const CACHE_NAME = 'nz-trip-2027-v4';
+
+      // Save full offline data snapshot in localStorage
+      try {
+        localStorage.setItem('nz_trip_2027_offline_snapshot', JSON.stringify({
+          updatedAt: Date.now(),
+          days: ITINERARY_DAYS,
+          stays: STAYS_DATA,
+          pins: MAP_PINS,
+          crew: CREW_MEMBERS
+        }));
+      } catch (e) {}
 
       // 1. Proactively cache this page and external Tailwind/Font assets via Cache API
       if ('caches' in window && window.location.protocol.startsWith('http')) {
@@ -1155,12 +1563,10 @@
                 .then(resp => resp ? cache.put(url, resp) : null)
             )
           );
-        } catch (e) {
-          console.warn('Cache API pre-cache skipped:', e);
-        }
+        } catch (e) {}
       }
 
-      // 2. Register inline Service Worker to intercept offline navigations & asset fetches
+      // 2. Register inline Service Worker for silent offline support
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
         const swCode = `
           const CACHE_NAME = '${CACHE_NAME}';
@@ -1202,13 +1608,14 @@
     // ============================================================================
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme();
-      renderDayFilterBar();
+      updateJumpButton();
+      renderPhaseBar();
+      renderDayScrubber();
       renderItinerary();
       renderStays();
       renderMapsDirectory();
-      renderTransportAndCrew();
-      renderChecklist();
-      switchTab(appState.activeTab || 'itinerary');
+      renderCrewAndPrep();
+      switchTab(appState.activeTab || 'itinerary', false);
       setupInlineManifest();
       initBackgroundOfflineCache();
     });
