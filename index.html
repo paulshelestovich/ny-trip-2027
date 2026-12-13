@@ -158,8 +158,8 @@
 
     const MAP_PINS = [
       // Stays
-      { id: 'pin-stay-1', category: 'Accommodations', day: 'Day 1 (Dec 25)', name: 'Copper Beech Vineyard', subtitle: '123 Guernsey Rd, Renwick, Blenheim', url: 'https://www.google.com/maps/search/?api=1&query=Copper+Beech+Vineyard+123+Guernsey+Road+Renwick+Blenheim+New+Zealand' },
-      { id: 'pin-stay-2', category: 'Accommodations', day: 'Day 2 (Dec 26)', name: 'Nydia Lodge (DOC Hut)', subtitle: 'Nydia Bay, Pelorus Sound', url: 'https://www.google.com/maps/search/?api=1&query=Nydia+Lodge+Nydia+Bay+Marlborough+Sounds+New+Zealand' },
+      { id: 'pin-stay-1', category: 'Accommodations', day: 'Day 1 (Dec 25)', name: 'Copper Beech Vineyard', subtitle: '123 Guernsey Rd, Renwick, Blenheim', url: 'https://maps.app.goo.gl/zqCuqrsFPLeN3rum9' },
+      { id: 'pin-stay-2', category: 'Accommodations', day: 'Day 2 (Dec 26)', name: 'Nydia Lodge (DOC Hut)', subtitle: 'Nydia Bay, Pelorus Sound', url: 'https://maps.app.goo.gl/u1q3FXnQwK8FBcXf9' },
       { id: 'pin-stay-3', category: 'Accommodations', day: 'Days 3–4 (Dec 27–29)', name: 'Kissing Gate Glamping', subtitle: '197 Seaton Valley Rd, Māpua', url: 'https://www.google.com/maps/search/?api=1&query=197+Seaton+Valley+Road+Mapua+New+Zealand' },
       { id: 'pin-stay-4', category: 'Accommodations', day: 'Day 5 (Dec 29)', name: 'Pearse River Hobbit House', subtitle: '62 Pearse Valley Rd, Motueka Valley (-41.233861, 172.806111)', url: 'https://maps.app.goo.gl/pD1uPnap9wEaYTRQ8' },
       { id: 'pin-stay-5', category: 'Accommodations', day: 'Day 6 (Dec 30)', name: 'Ridgeview Retreat', subtitle: '33 Ridgeview Rd, Redwood Valley', url: 'https://maps.app.goo.gl/LKvTErGzyRdAjaQ9A' },
@@ -168,8 +168,8 @@
 
       // Transit & Trailheads
       { id: 'pin-picton', category: 'Transit & Trailheads', day: 'Days 1 & 11', name: 'Picton Ferry Terminal', subtitle: 'Interislander / Bluebridge, Picton', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand' },
-      { id: 'pin-nydia-tennyson', category: 'Transit & Trailheads', day: 'Days 2–3', name: 'Nydia Track (Tennyson Inlet Trailhead)', subtitle: 'Archers Track / Duncan Bay end', url: 'https://www.google.com/maps/search/?api=1&query=Nydia+Track+Trailhead+Tennyson+Inlet+New+Zealand' },
-      { id: 'pin-nydia-kaiuma', category: 'Transit & Trailheads', day: 'Days 2–3', name: 'Nydia Track (Kaiuma Bay Trailhead)', subtitle: 'Havelock / Kaiuma Bay end', url: 'https://www.google.com/maps/search/?api=1&query=Kaiuma+Bay+Nydia+Track+Trailhead+New+Zealand' },
+      { id: 'pin-nydia-start', category: 'Transit & Trailheads', day: 'Days 2–3', name: 'Nydia Track — Trail Start', subtitle: 'Nydia Track starting point', url: 'https://maps.app.goo.gl/jLc5anr5BBFSNZvr7' },
+      { id: 'pin-nydia-end', category: 'Transit & Trailheads', day: 'Days 2–3', name: 'Nydia Track — Trail End', subtitle: 'Nydia Track finishing point', url: 'https://maps.app.goo.gl/d5Y5XxpdYNvmrkZQA' },
       { id: 'pin-nsn-airport', category: 'Transit & Trailheads', day: 'Days 5 & 7', name: 'Nelson Airport (NSN)', subtitle: 'Trent Drive, Annesbrook, Nelson', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand' },
       { id: 'pin-woodstock', category: 'Transit & Trailheads', day: 'Days 5–6', name: 'Woodstock / Baton Bridge', subtitle: 'Great Taste Trail, Motueka River', url: 'https://www.google.com/maps/search/?api=1&query=Baton+Bridge+Woodstock+Tasman+New+Zealand' },
 
@@ -195,7 +195,23 @@
         notes: 'Working vineyard villa with fireplace & summer pool. Replaced the cancelled $721 Kenepuru yurt.',
         links: [
           { label: 'Holiday Houses Listing', url: 'https://www.holidayhouses.co.nz/listing/49826?checkin=2026-12-25&checkout=2026-12-26&adults=4' },
-          { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Copper+Beech+Vineyard+123+Guernsey+Road+Renwick+Blenheim+New+Zealand', isMap: true }
+          { label: 'Google Maps', url: 'https://maps.app.goo.gl/zqCuqrsFPLeN3rum9', isMap: true }
+        ]
+      },
+      {
+        id: 'stay-2',
+        dates: 'Dec 26 – Dec 27 (1 Night)',
+        dayRange: [2],
+        name: 'Nydia Lodge (DOC Hut)',
+        location: 'Nydia Bay, Pelorus Sound',
+        region: 'Nydia Track',
+        guests: '5 pax (6-person bunkroom)',
+        defaultStatus: 'booked',
+        notes: 'Upgraded from 4-bed to 6-bed bunkroom ($137/night) so Valik can join. Bring sleeping bags & food!',
+        links: [
+          { label: 'DOC Lodge Info', url: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/pelorus-and-kenepuru-sounds-area/things-to-do/lodges/nydia-lodge/' },
+          { label: 'Nydia Track DOC Info', url: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/pelorus-and-kenepuru-sounds-area/things-to-do/tracks/nydia-track/' },
+          { label: 'Google Maps', url: 'https://maps.app.goo.gl/u1q3FXnQwK8FBcXf9', isMap: true }
         ]
       },
       {
@@ -305,7 +321,7 @@
         mapStops: [
           { label: 'Picton Ferry Terminal', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand' },
           { label: 'Renwick Wineries', url: 'https://www.google.com/maps/search/?api=1&query=Renwick+Wineries+Marlborough+New+Zealand' },
-          { label: 'Copper Beech Vineyard', url: 'https://www.google.com/maps/search/?api=1&query=Copper+Beech+Vineyard+123+Guernsey+Road+Renwick+Blenheim+New+Zealand' }
+          { label: 'Copper Beech Vineyard', url: 'https://maps.app.goo.gl/zqCuqrsFPLeN3rum9' }
         ],
         logistics: [
           'Ferry: Wellington → Picton (8:15 AM – 12:00 PM, foot passengers — Igor & Vita).',
@@ -323,9 +339,8 @@
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
         summary: 'Drive to the Nydia Track trailhead (starting from the top/Kaiuma or Tennyson side with car shuttle/water taxi backup) and hike ~4.5–5 hours through native bush to Nydia Bay.',
         mapStops: [
-          { label: 'Kaiuma Bay Trailhead', url: 'https://www.google.com/maps/search/?api=1&query=Kaiuma+Bay+Nydia+Track+Trailhead+New+Zealand' },
-          { label: 'Tennyson Inlet Trailhead', url: 'https://www.google.com/maps/search/?api=1&query=Nydia+Track+Trailhead+Tennyson+Inlet+New+Zealand' },
-          { label: 'Nydia Lodge (Nydia Bay)', url: 'https://www.google.com/maps/search/?api=1&query=Nydia+Lodge+Nydia+Bay+Marlborough+Sounds+New+Zealand' }
+          { label: 'Trail Start', url: 'https://maps.app.goo.gl/jLc5anr5BBFSNZvr7' },
+          { label: 'Trail End', url: 'https://maps.app.goo.gl/d5Y5XxpdYNvmrkZQA' }
         ],
         logistics: [
           'Total track length is ~27 km over 2 days (~4.5–6 hrs hiking per day).',
@@ -344,6 +359,8 @@
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
         summary: 'Finish the second half of the Nydia Track, pick up the car, and drive ~2 hours west to Māpua for a well-earned luxury glamping recovery.',
         mapStops: [
+          { label: 'Trail Start', url: 'https://maps.app.goo.gl/jLc5anr5BBFSNZvr7' },
+          { label: 'Trail End', url: 'https://maps.app.goo.gl/d5Y5XxpdYNvmrkZQA' },
           { label: 'Havelock (Coffee / Lunch Stop)', url: 'https://www.google.com/maps/search/?api=1&query=Havelock+Marlborough+New+Zealand' },
           { label: 'Kissing Gate, Māpua', url: 'https://www.google.com/maps/search/?api=1&query=197+Seaton+Valley+Road+Mapua+New+Zealand' }
         ],
