@@ -81,12 +81,6 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Automatic Offline / Network Status Pill -->
-        <span id="offline-badge" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1.5 rounded-xl bg-pounamu-700/90 text-pounamu-100 border border-pounamu-500/40">
-          <span id="offline-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span id="offline-text">Caching...</span>
-        </span>
-
         <!-- Dark Mode Toggle -->
         <button id="theme-toggle" aria-label="Toggle dark mode" class="p-2 rounded-xl bg-pounamu-700/80 hover:bg-pounamu-700 active:scale-95 transition text-sm">
           <span id="theme-icon">🌙</span>
@@ -113,31 +107,38 @@
     <!-- Tab 2: Stays & Bookings -->
     <section id="tab-stays" class="hidden space-y-4"></section>
 
-    <!-- Tab 3: Transport & Crew -->
+    <!-- Tab 3: Maps & Pins -->
+    <section id="tab-maps" class="hidden space-y-4"></section>
+
+    <!-- Tab 4: Transport & Crew -->
     <section id="tab-transport" class="hidden space-y-5"></section>
 
-    <!-- Tab 4: Gear & Offline Checklist -->
+    <!-- Tab 5: Gear & Offline Checklist -->
     <section id="tab-checklist" class="hidden space-y-4"></section>
   </main>
 
   <!-- Fixed Bottom App Navigation Bar -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 pb-safe">
-    <div class="max-w-2xl mx-auto grid grid-cols-4 gap-1 px-2 pt-1.5">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1 px-1.5 pt-1.5">
       <button data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-pounamu-700 dark:text-emerald-400 font-semibold">
         <span class="text-lg leading-none mb-1">🗺️</span>
-        <span class="text-[11px]">Itinerary</span>
+        <span class="text-[10px] sm:text-[11px]">Itinerary</span>
       </button>
       <button data-tab="stays" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium">
         <span class="text-lg leading-none mb-1">🏡</span>
-        <span class="text-[11px]">Stays</span>
+        <span class="text-[10px] sm:text-[11px]">Stays</span>
+      </button>
+      <button data-tab="maps" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium">
+        <span class="text-lg leading-none mb-1">📍</span>
+        <span class="text-[10px] sm:text-[11px]">Maps</span>
       </button>
       <button data-tab="transport" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium">
         <span class="text-lg leading-none mb-1">⛴️</span>
-        <span class="text-[11px]">Crew & Travel</span>
+        <span class="text-[10px] sm:text-[11px]">Crew</span>
       </button>
       <button data-tab="checklist" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium">
         <span class="text-lg leading-none mb-1">🎒</span>
-        <span class="text-[11px]">Gear & Prep</span>
+        <span class="text-[10px] sm:text-[11px]">Prep</span>
       </button>
     </div>
   </nav>
@@ -155,19 +156,46 @@
       { id: 'tanya', name: 'Tanya', from: 'Joining NYE', color: 'bg-rose-600' }
     ];
 
+    const MAP_PINS = [
+      // Stays
+      { id: 'pin-stay-1', category: 'Accommodations', day: 'Day 1 (Dec 25)', name: 'Copper Beech Vineyard', subtitle: '123 Guernsey Rd, Renwick, Blenheim', url: 'https://www.google.com/maps/search/?api=1&query=Copper+Beech+Vineyard+123+Guernsey+Road+Renwick+Blenheim+New+Zealand' },
+      { id: 'pin-stay-2', category: 'Accommodations', day: 'Day 2 (Dec 26)', name: 'Nydia Lodge (DOC Hut)', subtitle: 'Nydia Bay, Pelorus Sound', url: 'https://www.google.com/maps/search/?api=1&query=Nydia+Lodge+Nydia+Bay+Marlborough+Sounds+New+Zealand' },
+      { id: 'pin-stay-3', category: 'Accommodations', day: 'Days 3–4 (Dec 27–29)', name: 'Kissing Gate Glamping', subtitle: '197 Seaton Valley Rd, Māpua', url: 'https://www.google.com/maps/search/?api=1&query=197+Seaton+Valley+Road+Mapua+New+Zealand' },
+      { id: 'pin-stay-4', category: 'Accommodations', day: 'Day 5 (Dec 29)', name: 'Pearse River Hobbit House', subtitle: '62 Pearse Valley Rd, Motueka Valley (-41.233861, 172.806111)', url: 'https://maps.app.goo.gl/pD1uPnap9wEaYTRQ8' },
+      { id: 'pin-stay-5', category: 'Accommodations', day: 'Day 6 (Dec 30)', name: 'Ridgeview Retreat', subtitle: '33 Ridgeview Rd, Redwood Valley', url: 'https://maps.app.goo.gl/LKvTErGzyRdAjaQ9A' },
+      { id: 'pin-stay-6', category: 'Accommodations', day: 'Days 7–8 (Dec 31–Jan 2)', name: 'Fresh Renovated Family Home', subtitle: 'Central Nelson (NYE Base)', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+Nelson+New+Zealand' },
+      { id: 'pin-stay-7', category: 'Accommodations', day: 'Days 9–10 (Jan 2–4)', name: 'Bulwer beachfront retreat - Cottage #1', subtitle: '2243 Te Towaka-Port Ligar Rd, Bulwer 7193', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
+
+      // Transit & Trailheads
+      { id: 'pin-picton', category: 'Transit & Trailheads', day: 'Days 1 & 11', name: 'Picton Ferry Terminal', subtitle: 'Interislander / Bluebridge, Picton', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand' },
+      { id: 'pin-nydia-tennyson', category: 'Transit & Trailheads', day: 'Days 2–3', name: 'Nydia Track (Tennyson Inlet Trailhead)', subtitle: 'Archers Track / Duncan Bay end', url: 'https://www.google.com/maps/search/?api=1&query=Nydia+Track+Trailhead+Tennyson+Inlet+New+Zealand' },
+      { id: 'pin-nydia-kaiuma', category: 'Transit & Trailheads', day: 'Days 2–3', name: 'Nydia Track (Kaiuma Bay Trailhead)', subtitle: 'Havelock / Kaiuma Bay end', url: 'https://www.google.com/maps/search/?api=1&query=Kaiuma+Bay+Nydia+Track+Trailhead+New+Zealand' },
+      { id: 'pin-nsn-airport', category: 'Transit & Trailheads', day: 'Days 5 & 7', name: 'Nelson Airport (NSN)', subtitle: 'Trent Drive, Annesbrook, Nelson', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand' },
+      { id: 'pin-woodstock', category: 'Transit & Trailheads', day: 'Days 5–6', name: 'Woodstock / Baton Bridge', subtitle: 'Great Taste Trail, Motueka River', url: 'https://www.google.com/maps/search/?api=1&query=Baton+Bridge+Woodstock+Tasman+New+Zealand' },
+
+      // Stops, Wineries & Sightseeing
+      { id: 'pin-seifried', category: 'Wineries, Breweries & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Seifried Estate Winery', subtitle: '168 Redwood Rd, Appleby', url: 'https://www.google.com/maps/search/?api=1&query=Seifried+Estate+Winery+Appleby+New+Zealand' },
+      { id: 'pin-rabbit-island', category: 'Wineries, Breweries & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Rabbit Island & Māpua Ferry', subtitle: 'Moturoa / Rabbit Island Beach & Wharf', url: 'https://www.google.com/maps/search/?api=1&query=Mapua+Ferry+Rabbit+Island+New+Zealand' },
+      { id: 'pin-eddyline', category: 'Wineries, Breweries & Sightseeing', day: 'Day 4 (Dec 28)', name: 'Eddyline Brewery & Pizzeria', subtitle: '840 Champion Rd, Richmond', url: 'https://www.google.com/maps/search/?api=1&query=Eddyline+Brewery+Richmond+New+Zealand' },
+      { id: 'pin-motueka', category: 'Wineries, Breweries & Sightseeing', day: 'Day 5 (Dec 29)', name: 'Motueka Town & Fresh-Hop Breweries', subtitle: 'High St / Toad Hall, Motueka', url: 'https://www.google.com/maps/search/?api=1&query=Toad+Hall+Motueka+New+Zealand' },
+      { id: 'pin-tahunanui', category: 'Wineries, Breweries & Sightseeing', day: 'Days 7–8 (Dec 31–Jan 1)', name: 'Tahunanui Beach & Nelson Waterfront', subtitle: 'Nelson NYE Fireworks & Beach', url: 'https://www.google.com/maps/search/?api=1&query=Tahunanui+Beach+Nelson+New+Zealand' },
+      { id: 'pin-french-pass', category: 'Wineries, Breweries & Sightseeing', day: 'Days 9–10 (Jan 2–3)', name: 'Te Aumiti / French Pass Lookout', subtitle: 'Overlooking D\'Urville Island', url: 'https://www.google.com/maps/search/?api=1&query=French+Pass+Lookout+Marlborough+Sounds+New+Zealand' }
+    ];
+
     const STAYS_DATA = [
       {
         id: 'stay-1',
         dates: 'Dec 25 – Dec 26 (1 Night)',
         dayRange: [1],
         name: 'Copper Beech Vineyard',
-        location: 'Blenheim, Marlborough',
+        location: '123 Guernsey Rd, Renwick, Blenheim',
         region: 'Marlborough',
         guests: '4–5 pax',
         defaultStatus: 'booked',
         notes: 'Working vineyard villa with fireplace & summer pool. Replaced the cancelled $721 Kenepuru yurt.',
         links: [
-          { label: 'Holiday Houses Listing', url: 'https://www.holidayhouses.co.nz/listing/49826?checkin=2026-12-25&checkout=2026-12-26&adults=4' }
+          { label: 'Holiday Houses Listing', url: 'https://www.holidayhouses.co.nz/listing/49826?checkin=2026-12-25&checkout=2026-12-26&adults=4' },
+          { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Copper+Beech+Vineyard+123+Guernsey+Road+Renwick+Blenheim+New+Zealand', isMap: true }
         ]
       },
       {
@@ -182,7 +210,8 @@
         notes: 'Upgraded from 4-bed to 6-bed bunkroom ($137/night) so Valik can join. Bring sleeping bags & food!',
         links: [
           { label: 'DOC Lodge Info', url: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/pelorus-and-kenepuru-sounds-area/things-to-do/lodges/nydia-lodge/' },
-          { label: 'DOC Booking Portal', url: 'https://bookings.doc.govt.nz/Web/Default.aspx#!park/748/2488' }
+          { label: 'DOC Booking Portal', url: 'https://bookings.doc.govt.nz/Web/Default.aspx#!park/748/2488' },
+          { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Nydia+Lodge+Nydia+Bay+Marlborough+Sounds+New+Zealand', isMap: true }
         ]
       },
       {
@@ -190,13 +219,14 @@
         dates: 'Dec 27 – Dec 29 (2 Nights)',
         dayRange: [3, 4],
         name: 'Kissing Gate Glamping',
-        location: 'Māpua, Nelson-Tasman',
+        location: '197 Seaton Valley Rd, Māpua',
         region: 'Māpua',
         guests: '4 pax ($930 NZD total)',
         defaultStatus: 'booked',
         notes: 'Check-in 3:00 PM on Dec 27 after finishing Nydia Track. Luxury recovery base near Māpua cafes & Rabbit Island.',
         links: [
-          { label: 'Canopy Camping Escapes', url: 'https://canopycamping.co.nz/kissing-gate' }
+          { label: 'Canopy Camping Escapes', url: 'https://canopycamping.co.nz/kissing-gate' },
+          { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=197+Seaton+Valley+Road+Mapua+New+Zealand', isMap: true }
         ]
       },
       {
@@ -211,7 +241,8 @@
         notes: 'Earthen home on the Great Taste Trail near Woodstock with horses. Replaced cancelled Wheturangi villa.',
         links: [
           { label: 'Airbnb Listing', url: 'https://www.airbnb.co.nz/rooms/1068229773868687435' },
-          { label: 'Google Maps Pin', url: 'https://maps.app.goo.gl/ZChBfZeEXQ5c89CW6' }
+          { label: 'Google Maps (Coords)', url: 'https://maps.app.goo.gl/pD1uPnap9wEaYTRQ8', isMap: true },
+          { label: 'Google Maps (Address)', url: 'https://maps.app.goo.gl/ZChBfZeEXQ5c89CW6', isMap: true }
         ]
       },
       {
@@ -226,7 +257,7 @@
         notes: 'Close to Kissing Gate / Māpua where the car is parked after completing the ~60km Woodstock loop.',
         links: [
           { label: 'Airbnb Listing', url: 'https://www.airbnb.co.nz/rooms/17031321' },
-          { label: 'Google Maps Pin', url: 'https://maps.app.goo.gl/LKvTErGzyRdAjaQ9A' }
+          { label: 'Google Maps', url: 'https://maps.app.goo.gl/LKvTErGzyRdAjaQ9A', isMap: true }
         ]
       },
       {
@@ -241,24 +272,23 @@
         notes: 'Confirmed & shifted from Dec 30–Jan 1 to Dec 31–Jan 2 (~$906). Walkable to NYE fireworks in Nelson.',
         links: [
           { label: 'Primary Airbnb (Booked)', url: 'https://www.airbnb.co.nz/rooms/1303481259089661777' },
-          { label: 'Backup: Oaktree House (5 pax)', url: 'https://www.holidayhouses.co.nz/listing/79697?adults=1&checkin=2026-12-31&checkout=2027-01-02' }
+          { label: 'Backup: Oaktree House (5 pax)', url: 'https://www.holidayhouses.co.nz/listing/79697?adults=1&checkin=2026-12-31&checkout=2027-01-02' },
+          { label: 'Google Maps (Central Nelson)', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+Nelson+New+Zealand', isMap: true }
         ]
       },
       {
         id: 'stay-7',
         dates: 'Jan 2 – Jan 4 (2 Nights)',
         dayRange: [9, 10],
-        name: 'Marlborough Sounds / French Pass',
-        location: 'Bulwer / French Pass / Duncan Bay',
-        region: 'French Pass',
-        guests: '4–5 pax (Tanya leaves Jan 3)',
-        defaultStatus: 'pending',
-        notes: 'Not yet booked! D\'Urville Island lodges are sold out/closing, so choose one of the 3 shortlisted mainland Sounds cottages below.',
+        name: 'Bulwer beachfront retreat - Cottage #1',
+        location: '2243 Te Towaka-Port Ligar Road, Bulwer, Marlborough Region, 7193',
+        region: 'Pelorus Sound / Bulwer',
+        guests: '5 adults (Tanya leaves Jan 3)',
+        defaultStatus: 'booked',
+        notes: 'Confirmed! Check-in: Sat 2 Jan 2027 at 3:00 PM • Check-out: Mon 4 Jan 2027 at 10:00 AM. Beachfront cottage in Outer Pelorus Sound near French Pass.',
         links: [
-          { label: 'Option 1: Bulwer Retreat #1 (Airbnb)', url: 'https://www.airbnb.com.au/rooms/1538018032394057743' },
-          { label: 'Option 1b: Bulwer Retreat (Bookabach)', url: 'https://www.bookabach.co.nz/holiday-accommodation/p20257045' },
-          { label: 'Option 2: Te Awatea, French Pass', url: 'https://www.holidayhouses.co.nz/listing/75790?adults=6&checkin=2027-01-01&checkout=2027-01-03' },
-          { label: 'Option 3: Roisin dubh, Duncan Bay', url: 'https://www.holidayhouses.co.nz/listing/80993?checkin=2027-01-02&checkout=2027-01-04&adults=4' }
+          { label: 'Bookabach Listing', url: 'https://www.bookabach.co.nz/holiday-accommodation/p20257045' },
+          { label: 'Google Maps Directions', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773', isMap: true }
         ]
       }
     ];
@@ -272,6 +302,11 @@
         regionColor: 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
         summary: 'Igor & Vita take the 8:15 AM ferry from Wellington to Picton (arriving 12:00 PM), meeting Pasha, Dasha & Valik driving up from Christchurch. Afternoon wine tasting & relaxing in Blenheim.',
+        mapStops: [
+          { label: 'Picton Ferry Terminal', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand' },
+          { label: 'Renwick Wineries', url: 'https://www.google.com/maps/search/?api=1&query=Renwick+Wineries+Marlborough+New+Zealand' },
+          { label: 'Copper Beech Vineyard', url: 'https://www.google.com/maps/search/?api=1&query=Copper+Beech+Vineyard+123+Guernsey+Road+Renwick+Blenheim+New+Zealand' }
+        ],
         logistics: [
           'Ferry: Wellington → Picton (8:15 AM – 12:00 PM, foot passengers — Igor & Vita).',
           'Car transport: Pasha & Dasha driving from Christchurch with 3-bike rack.',
@@ -287,6 +322,11 @@
         regionColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
         summary: 'Drive to the Nydia Track trailhead (starting from the top/Kaiuma or Tennyson side with car shuttle/water taxi backup) and hike ~4.5–5 hours through native bush to Nydia Bay.',
+        mapStops: [
+          { label: 'Kaiuma Bay Trailhead', url: 'https://www.google.com/maps/search/?api=1&query=Kaiuma+Bay+Nydia+Track+Trailhead+New+Zealand' },
+          { label: 'Tennyson Inlet Trailhead', url: 'https://www.google.com/maps/search/?api=1&query=Nydia+Track+Trailhead+Tennyson+Inlet+New+Zealand' },
+          { label: 'Nydia Lodge (Nydia Bay)', url: 'https://www.google.com/maps/search/?api=1&query=Nydia+Lodge+Nydia+Bay+Marlborough+Sounds+New+Zealand' }
+        ],
         logistics: [
           'Total track length is ~27 km over 2 days (~4.5–6 hrs hiking per day).',
           'Mandatory gear: Sleeping bags & personal food (DOC Lodge has bunks/mattresses & kitchen, no bedding).',
@@ -303,6 +343,10 @@
         regionColor: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
         summary: 'Finish the second half of the Nydia Track, pick up the car, and drive ~2 hours west to Māpua for a well-earned luxury glamping recovery.',
+        mapStops: [
+          { label: 'Havelock (Coffee / Lunch Stop)', url: 'https://www.google.com/maps/search/?api=1&query=Havelock+Marlborough+New+Zealand' },
+          { label: 'Kissing Gate, Māpua', url: 'https://www.google.com/maps/search/?api=1&query=197+Seaton+Valley+Road+Mapua+New+Zealand' }
+        ],
         logistics: [
           'Aim to finish hiking around midday so you reach Kissing Gate by 3:00 PM check-in.',
           'Kissing Gate is booked for 4 people (2 nights) — coordinate sleeping arrangements if Valik stays nearby or joins.'
@@ -317,6 +361,12 @@
         regionColor: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
         crew: ['pasha', 'dasha', 'igor', 'vita'],
         summary: 'Pick up a rental bike for Vita near Richmond, park the car near Brightwater/Wakefield, and ride the scenic coastal leg across Rabbit Island & the Māpua Ferry.',
+        mapStops: [
+          { label: 'Brightwater / Wakefield Start', url: 'https://www.google.com/maps/search/?api=1&query=Brightwater+Tasman+New+Zealand' },
+          { label: 'Seifried Estate Winery', url: 'https://www.google.com/maps/search/?api=1&query=Seifried+Estate+Winery+Appleby+New+Zealand' },
+          { label: 'Eddyline Brewery', url: 'https://www.google.com/maps/search/?api=1&query=Eddyline+Brewery+Richmond+New+Zealand' },
+          { label: 'Rabbit Island & Māpua Ferry', url: 'https://www.google.com/maps/search/?api=1&query=Mapua+Ferry+Rabbit+Island+New+Zealand' }
+        ],
         logistics: [
           'Easy ~2 hours of pure riding time, leaving plenty of time for tastings.',
           'Key stops: Seifried Estate Winery, Eddyline Brewery, and Māpua Wharf.',
@@ -332,6 +382,12 @@
         regionColor: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
         crew: ['pasha', 'dasha', 'igor'],
         summary: 'Early morning airport drop-off for Vita (7:00 AM flight to Wellington). Pasha, Dasha & Igor ride ~25 km to Motueka for lunch & fresh-hop breweries, then ~30 km along the river valley to Woodstock.',
+        mapStops: [
+          { label: 'Nelson Airport (NSN)', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand' },
+          { label: 'Motueka (Toad Hall / Breweries)', url: 'https://www.google.com/maps/search/?api=1&query=Toad+Hall+Motueka+New+Zealand' },
+          { label: 'Woodstock / Baton Bridge', url: 'https://www.google.com/maps/search/?api=1&query=Baton+Bridge+Woodstock+Tasman+New+Zealand' },
+          { label: 'Pearse River Hobbit House', url: 'https://maps.app.goo.gl/pD1uPnap9wEaYTRQ8' }
+        ],
         logistics: [
           'Flight: Vita flies Nelson → Wellington at 7:00 AM (Air NZ).',
           'Total cycling: ~55 km (25 km flat coastal to Motueka + 30 km scenic valley ride).',
@@ -347,6 +403,11 @@
         regionColor: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
         crew: ['pasha', 'dasha', 'igor'],
         summary: 'Tackle the wild inland loop (~60 km) from Motueka Valley / Woodstock back toward Wakefield and Redwood Valley, finishing the 3-day bike tour near where the car is parked.',
+        mapStops: [
+          { label: 'Start: 62 Pearse Valley Rd', url: 'https://maps.app.goo.gl/ZChBfZeEXQ5c89CW6' },
+          { label: 'Wakefield Village', url: 'https://www.google.com/maps/search/?api=1&query=Wakefield+Tasman+New+Zealand' },
+          { label: 'Ridgeview Retreat (Redwood Valley)', url: 'https://maps.app.goo.gl/LKvTErGzyRdAjaQ9A' }
+        ],
         logistics: [
           'Most remote stretch of the trail — carry plenty of water and snacks.',
           'Shortcut road options available if legs are tired after 60 km.',
@@ -362,6 +423,11 @@
         regionColor: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik', 'tanya'],
         summary: 'Drive into Nelson, explore the town & Tahunanui Beach, welcome Tanya & Valik, and pick up Vita from Nelson Airport in the evening. Celebrate NYE with fireworks in central Nelson.',
+        mapStops: [
+          { label: 'Nelson Airport (Vita Arrival)', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand' },
+          { label: 'Tahunanui Beach', url: 'https://www.google.com/maps/search/?api=1&query=Tahunanui+Beach+Nelson+New+Zealand' },
+          { label: 'Nelson City Centre (NYE)', url: 'https://www.google.com/maps/search/?api=1&query=Nelson+City+Centre+Nelson+New+Zealand' }
+        ],
         logistics: [
           'Flight: Vita lands in Nelson from Wellington around 7:00–9:00 PM after work.',
           'Tanya arrives today for NYE through Jan 2.',
@@ -377,6 +443,10 @@
         regionColor: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik', 'tanya'],
         summary: 'Slow New Year\'s Day recovery in Nelson — brunch, beach time at Tahunanui, or easy walks up to the Centre of New Zealand.',
+        mapStops: [
+          { label: 'Centre of New Zealand Lookout', url: 'https://www.google.com/maps/search/?api=1&query=Centre+of+New+Zealand+Monument+Nelson' },
+          { label: 'Tahunanui Beach', url: 'https://www.google.com/maps/search/?api=1&query=Tahunanui+Beach+Nelson+New+Zealand' }
+        ],
         logistics: [
           'Second night at the Fresh Renovated Family Home in Nelson.',
           'Grab groceries in Nelson before driving out to the remote Marlborough Sounds tomorrow.'
@@ -386,41 +456,55 @@
       {
         day: 9,
         date: 'Sat, Jan 2, 2027',
-        title: 'Drive to French Pass & Pelorus Sound',
-        region: 'French Pass',
+        title: 'Drive to Bulwer & Pelorus Sound',
+        region: 'Bulwer / Sounds',
         regionColor: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik', 'tanya'],
-        summary: 'Scenic winding coastal drive out to French Pass / Pelorus Sound. Watch the dramatic tidal currents at Te Aumiti (French Pass) overlooking D\'Urville Island.',
+        summary: 'Scenic winding coastal drive out to Outer Pelorus Sound, stopping at Te Aumiti (French Pass) Lookout before checking into Bulwer beachfront retreat - Cottage #1 at 3:00 PM.',
+        mapStops: [
+          { label: 'Te Aumiti / French Pass Lookout', url: 'https://www.google.com/maps/search/?api=1&query=French+Pass+Lookout+Marlborough+Sounds+New+Zealand' },
+          { label: 'Bulwer beachfront retreat - Cottage #1', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' }
+        ],
         logistics: [
+          'Check-in: 3:00 PM at Bulwer beachfront retreat - Cottage #1 (2243 Te Towaka-Port Ligar Rd, Bulwer).',
           'Allow 2–2.5 hours driving from Nelson along winding Sounds roads.',
-          'Note: Tanya departs early Jan 3 for work.',
-          'Action needed: Finalize booking for one of the 3 shortlisted Sounds houses.'
+          'Note: Tanya departs early Jan 3 for work (5 adults staying).'
         ],
         stayId: 'stay-7'
       },
       {
         day: 10,
         date: 'Sun, Jan 3, 2027',
-        title: 'Exploring French Pass & Sounds Trails',
-        region: 'French Pass',
+        title: 'Exploring Bulwer, French Pass & Sounds Trails',
+        region: 'Bulwer / Sounds',
         regionColor: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
-        summary: 'Tanya heads back to work. The rest of the crew spends a full day hiking coastal ridges, fishing, or kayaking in the bays around French Pass.',
+        summary: 'Tanya heads back to work. The remaining 5 adults spend a full day relaxing by the beachfront, hiking coastal ridges, fishing, or kayaking in Pelorus Sound and French Pass.',
+        mapStops: [
+          { label: 'Bulwer beachfront retreat - Cottage #1', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
+          { label: 'French Pass / Elmslie Bay', url: 'https://www.google.com/maps/search/?api=1&query=Elmslie+Bay+French+Pass+New+Zealand' }
+        ],
         logistics: [
-          'Very limited cell reception and shops in French Pass — rely on offline maps.',
-          'Pack bags tonight for the drive out to Picton tomorrow.'
+          'Very limited cell reception and shops in Bulwer & French Pass — rely on offline maps.',
+          'Pack bags tonight ahead of tomorrow\'s 10:00 AM check-out.'
         ],
         stayId: 'stay-7'
       },
       {
         day: 11,
         date: 'Mon, Jan 4, 2027',
-        title: 'Return Drive to Picton & Departure Home',
+        title: 'Check-out Bulwer, Drive to Picton & Departure Home',
         region: 'Marlborough',
         regionColor: 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200',
         crew: ['pasha', 'dasha', 'igor', 'vita', 'valik'],
-        summary: 'Drive out of the Sounds to Picton. Igor & Vita catch the 7:15 PM ferry back to Wellington, while Pasha, Dasha & Valik drive south to Christchurch.',
+        summary: 'Check out of Bulwer beachfront retreat by 10:00 AM and drive out of Pelorus Sound to Picton. Igor & Vita catch the 7:15 PM ferry to Wellington, while Pasha, Dasha & Valik drive south to Christchurch.',
+        mapStops: [
+          { label: 'Bulwer beachfront retreat (10:00 AM Checkout)', url: 'https://www.google.com/maps/dir/?api=1&destination=-40.941141,173.949773' },
+          { label: 'Picton Ferry Terminal', url: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand' },
+          { label: 'Christchurch (Home Drive)', url: 'https://www.google.com/maps/search/?api=1&query=Christchurch+Central+City+New+Zealand' }
+        ],
         logistics: [
+          'Check-out: 10:00 AM sharp at Bulwer beachfront retreat - Cottage #1.',
           'Ferry: Picton → Wellington departs at 7:15 PM (Igor & Vita).',
           'Drive Picton → Christchurch takes ~4.5–5 hours via Kaikōura.'
         ],
@@ -436,7 +520,9 @@
         icon: '⛴️',
         route: 'Wellington → Picton',
         who: 'Igor & Vita (foot passengers)',
-        note: 'Meet Pasha, Dasha & Valik in Picton/Blenheim.'
+        note: 'Meet Pasha, Dasha & Valik in Picton/Blenheim.',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand',
+        mapLabel: 'Picton Ferry Terminal'
       },
       {
         date: 'Tue, Dec 29, 2026',
@@ -445,7 +531,9 @@
         icon: '✈️',
         route: 'Nelson (NSN) → Wellington (WLG)',
         who: 'Vita',
-        note: 'Air NZ morning flight back to work for Dec 29–31.'
+        note: 'Air NZ morning flight back to work for Dec 29–31.',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand',
+        mapLabel: 'Nelson Airport (NSN)'
       },
       {
         date: 'Thu, Dec 31, 2026',
@@ -454,7 +542,9 @@
         icon: '✈️',
         route: 'Wellington (WLG) → Nelson (NSN)',
         who: 'Vita',
-        note: 'Evening flight after work to join NYE celebrations.'
+        note: 'Evening flight after work to join NYE celebrations.',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nelson+Airport+New+Zealand',
+        mapLabel: 'Nelson Airport (NSN)'
       },
       {
         date: 'Mon, Jan 4, 2027',
@@ -463,7 +553,9 @@
         icon: '⛴️',
         route: 'Picton → Wellington',
         who: 'Igor & Vita',
-        note: 'Evening Cook Strait crossing home.'
+        note: 'Evening Cook Strait crossing home.',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Picton+Ferry+Terminal+Picton+New+Zealand',
+        mapLabel: 'Picton Ferry Terminal'
       }
     ];
 
@@ -471,7 +563,7 @@
       { id: 'chk-1', category: 'Hike & Sleep', text: 'Sleeping bags (mandatory for DOC Nydia Lodge on Dec 26)', done: false },
       { id: 'chk-2', category: 'Bikes & Trail', text: '3-bike car rack + Pasha, Dasha & Igor bikes from Chch/Wlg', done: false },
       { id: 'chk-3', category: 'Bikes & Trail', text: 'Book 1 rental bike near Richmond for Vita (Dec 28)', done: false },
-      { id: 'chk-4', category: 'Bookings', text: 'Book Jan 2–4 accommodation in French Pass / Bulwer / Duncan Bay', done: false },
+      { id: 'chk-4', category: 'Bookings', text: 'Jan 2–4 Bulwer beachfront retreat - Cottage #1 booked (5 adults)', done: true },
       { id: 'chk-5', category: 'Offline Prep', text: 'Download Google Maps offline area (Marlborough Sounds & Tasman)', done: false },
       { id: 'chk-6', category: 'Gear', text: 'Rain jackets, daypacks & trail shoes for Nydia Track (27 km)', done: false },
       { id: 'chk-7', category: 'Gear', text: 'Swimwear & towels (Blenheim pool, Sounds bays & NYE)', done: false },
@@ -481,7 +573,7 @@
     // ============================================================================
     // LOCALSTORAGE STATE MANAGEMENT
     // ============================================================================
-    const STORAGE_KEY = 'nz_trip_2027_state_v1';
+    const STORAGE_KEY = 'nz_trip_2027_state_v2';
 
     function loadState() {
       try {
@@ -578,6 +670,20 @@
         const stayStatus = stay ? getStayStatus(stay) : null;
         const userNote = appState.dayNotes[d.day] || '';
 
+        const stopsBlock = (d.mapStops && d.mapStops.length) ? `
+          <div class="mt-3">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Key Stops & Google Maps</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${d.mapStops.map(stop => `
+                <a href="${stop.url}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-sky-50/90 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/70 hover:border-sky-400 transition">
+                  <span>📍 ${stop.label}</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
         const stayBlock = stay ? `
           <div class="mt-3 p-3 rounded-xl bg-sand-100/80 dark:bg-slate-800/80 border border-sand-200 dark:border-slate-700/80">
             <div class="flex items-start justify-between gap-2">
@@ -597,8 +703,12 @@
             <div class="mt-2.5 flex flex-wrap gap-1.5">
               ${stay.links.map(link => `
                 <a href="${link.url}" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 text-pounamu-700 dark:text-emerald-400 border border-slate-200 dark:border-slate-700 hover:border-pounamu-500 transition">
-                  <span>🔗 ${link.label}</span>
+                   class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium ${
+                     link.isMap
+                       ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800'
+                       : 'bg-white dark:bg-slate-900 text-pounamu-700 dark:text-emerald-400 border border-slate-200 dark:border-slate-700'
+                   } hover:border-pounamu-500 transition">
+                  <span>${link.isMap ? '📍' : '🔗'} ${link.label}</span>
                 </a>
               `).join('')}
             </div>
@@ -630,6 +740,9 @@
               <span class="text-[11px] font-semibold text-slate-400 uppercase mr-0.5">Crew (${d.crew.length}):</span>
               ${d.crew.map(getCrewBadge).join('')}
             </div>
+
+            <!-- Key Stops Google Maps -->
+            ${stopsBlock}
 
             <!-- Accommodation Card -->
             ${stayBlock}
@@ -706,11 +819,54 @@
               <div class="mt-3 flex flex-wrap gap-2">
                 ${stay.links.map(link => `
                   <a href="${link.url}" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-pounamu-50 dark:bg-slate-800 text-pounamu-800 dark:text-emerald-400 hover:bg-pounamu-100 dark:hover:bg-slate-700 transition">
-                    <span>🔗 ${link.label}</span>
+                     class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold ${
+                       link.isMap
+                         ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800'
+                         : 'bg-pounamu-50 dark:bg-slate-800 text-pounamu-800 dark:text-emerald-400'
+                     } hover:opacity-90 transition">
+                    <span>${link.isMap ? '📍' : '🔗'} ${link.label}</span>
                   </a>
                 `).join('')}
               </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function renderMapsDirectory() {
+      const container = document.getElementById('tab-maps');
+      const categories = ['Accommodations', 'Transit & Trailheads', 'Wineries, Breweries & Sightseeing'];
+
+      container.innerHTML = `
+        <div class="bg-pounamu-800 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <h2 class="font-bold text-base">Google Maps Pins Directory</h2>
+            <p class="text-xs text-pounamu-100 mt-0.5">All ${MAP_PINS.length} stays, trailheads & stops • Works with offline Google Maps</p>
+          </div>
+          <span class="text-2xl">📍</span>
+        </div>
+
+        ${categories.map(cat => {
+          const pins = MAP_PINS.filter(p => p.category === cat);
+          return `
+            <div class="space-y-2">
+              <h3 class="font-bold text-sm text-slate-900 dark:text-white px-1 pt-1">${cat}</h3>
+              ${pins.map(pin => `
+                <a href="${pin.url}" target="_blank" rel="noopener noreferrer"
+                   class="block bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800 hover:border-sky-400 transition">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <span class="text-[11px] font-bold text-pounamu-700 dark:text-emerald-400">${pin.day}</span>
+                      <div class="font-bold text-sm text-slate-900 dark:text-white truncate">${pin.name}</div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${pin.subtitle}</div>
+                    </div>
+                    <span class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800">
+                      📍 Open Map
+                    </span>
+                  </div>
+                </a>
+              `).join('')}
             </div>
           `;
         }).join('')}
@@ -738,6 +894,14 @@
                   <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">${item.route}</div>
                   <div class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">👤 ${item.who}</div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${item.note}</div>
+                  ${item.mapUrl ? `
+                    <div class="mt-2">
+                      <a href="${item.mapUrl}" target="_blank" rel="noopener noreferrer"
+                         class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800">
+                        📍 ${item.mapLabel}
+                      </a>
+                    </div>
+                  ` : ''}
                 </div>
               </div>
             `).join('')}
@@ -898,10 +1062,12 @@
       appState.activeTab = tabName;
       saveState();
 
-      ['itinerary', 'stays', 'transport', 'checklist'].forEach(t => {
+      ['itinerary', 'stays', 'maps', 'transport', 'checklist'].forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
-        if (t === tabName) sec.classList.remove('hidden');
-        else sec.classList.add('hidden');
+        if (sec) {
+          if (t === tabName) sec.classList.remove('hidden');
+          else sec.classList.add('hidden');
+        }
       });
 
       const filterBar = document.getElementById('day-filter-bar');
@@ -969,28 +1135,8 @@
       } catch (e) {}
     }
 
-    function updateNetworkBadge(isCached) {
-      const dot = document.getElementById('offline-dot');
-      const text = document.getElementById('offline-text');
-      if (!dot || !text) return;
-
-      dot.classList.remove('animate-pulse', 'bg-amber-400', 'bg-emerald-400', 'bg-sky-400');
-
-      if (!navigator.onLine) {
-        dot.classList.add('bg-sky-400');
-        text.textContent = 'Offline Mode';
-      } else if (isCached) {
-        dot.classList.add('bg-emerald-400');
-        text.textContent = 'Offline Ready';
-      } else {
-        dot.classList.add('bg-amber-400', 'animate-pulse');
-        text.textContent = 'Caching...';
-      }
-    }
-
     async function initBackgroundOfflineCache() {
-      const CACHE_NAME = 'nz-trip-2027-v2';
-      let cachedOk = false;
+      const CACHE_NAME = 'nz-trip-2027-v3';
 
       // 1. Proactively cache this page and external Tailwind/Font assets via Cache API
       if ('caches' in window && window.location.protocol.startsWith('http')) {
@@ -1007,13 +1153,9 @@
                 .then(resp => resp ? cache.put(url, resp) : null)
             )
           );
-          cachedOk = true;
         } catch (e) {
           console.warn('Cache API pre-cache skipped:', e);
         }
-      } else {
-        // Already local file or data state is persisted in localStorage
-        cachedOk = true;
       }
 
       // 2. Register inline Service Worker to intercept offline navigations & asset fetches
@@ -1049,13 +1191,8 @@
           const swBlob = new Blob([swCode], { type: 'application/javascript' });
           const swUrl = URL.createObjectURL(swBlob);
           await navigator.serviceWorker.register(swUrl);
-          cachedOk = true;
         } catch (e) {}
       }
-
-      updateNetworkBadge(cachedOk);
-      window.addEventListener('online', () => updateNetworkBadge(true));
-      window.addEventListener('offline', () => updateNetworkBadge(true));
     }
 
     // ============================================================================
@@ -1066,6 +1203,7 @@
       renderDayFilterBar();
       renderItinerary();
       renderStays();
+      renderMapsDirectory();
       renderTransportAndCrew();
       renderChecklist();
       switchTab(appState.activeTab || 'itinerary');
