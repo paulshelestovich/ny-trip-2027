@@ -216,7 +216,17 @@
         location: 'Nydia Bay, Pelorus Sound',
         region: 'Nydia Track',
         guests: '5 adults (6-person bunkroom)',
-        notes: '6-person bunkroom on the Nydia Track. Bring sleeping bags & personal trail food!',
+        notes: '6-person bunkroom on the Nydia Track. Lockbox code: 2017 (by Kitchen door). Bring sleeping bags & personal trail food!',
+        arrivalInstructions: {
+          heading: 'Access & Departure Instructions (DOC)',
+          icon: '🔑',
+          items: [
+            { label: 'Access & Lockbox Code', text: '2017 — Key is in the lockbox by the Kitchen door.' },
+            { label: 'Take only your booked room key(s)', text: 'The key opens the kitchen/dining building, bathrooms, and bunkrooms.' },
+            { label: 'Return key immediately', text: 'Put it straight back in the lockbox after opening the doors you need — do not pocket it or take it away, as other groups will need it.' },
+            { label: 'On Departure', text: 'Leave the facility and surrounds clean & tidy, take all your rubbish with you, lock the door behind you, return keys to the lockbox, and report any damage/breakages/concerns to the Nelson Visitor Centre.' }
+          ]
+        },
         links: [
           { label: 'Lodge Info', url: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/pelorus-and-kenepuru-sounds-area/things-to-do/lodges/nydia-lodge/' },
           { label: 'DOC Track Guide', url: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/pelorus-and-kenepuru-sounds-area/things-to-do/tracks/nydia-track/' },
@@ -358,6 +368,7 @@
           { label: 'Nydia Lodge', url: 'https://maps.app.goo.gl/u1q3FXnQwK8FBcXf9' }
         ],
         logistics: [
+          'DOC lockbox code: 2017 (by Kitchen door) — return key to lockbox immediately after unlocking; pack out all rubbish.',
           'Mandatory gear: Bring sleeping bags & personal food for the DOC lodge.',
           'Water taxi available as a backup if weather turns wet.'
         ],
@@ -803,6 +814,19 @@
     function renderArrivalInstructionsBlock(stay) {
       const info = stay && stay.arrivalInstructions;
       if (!info) return '';
+      if (Array.isArray(info.items)) {
+        return `
+        <details class="mt-3 group rounded-2xl bg-white/85 dark:bg-slate-900/75 border border-pounamu-200/80 dark:border-slate-700/80">
+          <summary class="list-none cursor-pointer flex items-center justify-between gap-2 px-3 py-2.5 text-xs font-bold text-pounamu-900 dark:text-emerald-300 select-none">
+            <span>${info.icon || 'ℹ️'} ${info.heading}</span>
+            <span class="group-open:rotate-180 transition-transform text-slate-400">▾</span>
+          </summary>
+          <div class="px-3 pb-3 pt-1 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800">
+            ${info.items.map(item => `<p><span class="font-semibold text-slate-900 dark:text-white">${item.label}:</span> ${item.text}</p>`).join('')}
+          </div>
+        </details>
+      `;
+      }
       return `
         <details class="mt-3 group rounded-2xl bg-white/85 dark:bg-slate-900/75 border border-pounamu-200/80 dark:border-slate-700/80">
           <summary class="list-none cursor-pointer flex items-center justify-between gap-2 px-3 py-2.5 text-xs font-bold text-pounamu-900 dark:text-emerald-300 select-none">
